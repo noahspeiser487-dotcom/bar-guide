@@ -1,0 +1,2359 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tips & Strategies ★ Beyond All Reason RTS</title>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@300;400;500;600;700&family=Orbitron:wght@400;500;600;700;800;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-deep: #050810;
+    --bg-dark: #080c18;
+    --bg-card: #0d1220;
+    --bg-card-hover: #121828;
+    --accent-blue: #1a8cff;
+    --accent-cyan: #00d4ff;
+    --accent-orange: #ff6b1a;
+    --accent-gold: #ffb800;
+    --accent-green: #00c878;
+    --accent-purple: #945aff;
+    --text-primary: #e8eef8;
+    --text-secondary: #7a8faa;
+    --text-dim: #3d5068;
+    --border-subtle: rgba(26, 140, 255, 0.12);
+    --border-active: rgba(26, 140, 255, 0.4);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Rajdhani', sans-serif;
+    background: var(--bg-deep);
+    color: var(--text-primary);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 40% at 20% 10%, rgba(26,140,255,0.06) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 30% at 80% 80%, rgba(0,212,255,0.04) 0%, transparent 50%),
+      radial-gradient(ellipse 40% 60% at 50% 50%, rgba(255,107,26,0.02) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(26,140,255,0.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(26,140,255,0.025) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .scanlines {
+    position: fixed;
+    inset: 0;
+    background: repeating-linear-gradient(to bottom, transparent, transparent 3px, rgba(0,0,0,0.04) 3px, rgba(0,0,0,0.04) 4px);
+    pointer-events: none;
+    z-index: 200;
+    opacity: 0.4;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 48px;
+    height: 64px;
+    background: rgba(5,8,16,0.92);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .nav-logo {
+    font-family: 'Orbitron', monospace;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    color: var(--accent-cyan);
+    text-decoration: none;
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .nav-logo span { color: var(--accent-gold); }
+
+  .nav-pills {
+    display: flex;
+    gap: 4px;
+    list-style: none;
+  }
+
+  .nav-pills a {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    padding: 6px 14px;
+    color: var(--text-dim);
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: all 0.2s;
+    border: 1px solid transparent;
+  }
+
+  .nav-pills a:hover { color: var(--text-primary); border-color: var(--border-subtle); }
+  .nav-pills a.active { color: var(--accent-blue); border-color: var(--border-active); background: rgba(26,140,255,0.06); }
+
+  /* ── HERO ── */
+  .hero {
+    position: relative;
+    z-index: 1;
+    padding: 140px 80px 80px;
+    max-width: 1400px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 340px;
+    gap: 60px;
+    align-items: end;
+  }
+
+  .hero-eyebrow {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    color: var(--accent-cyan);
+    text-transform: uppercase;
+    margin-bottom: 18px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .hero-eyebrow::before {
+    content: '';
+    width: 36px; height: 1px;
+    background: var(--accent-cyan);
+    box-shadow: 0 0 8px var(--accent-cyan);
+  }
+
+  .hero h1 {
+    font-family: 'Orbitron', monospace;
+    font-size: clamp(42px, 5.5vw, 80px);
+    font-weight: 900;
+    line-height: 0.95;
+    text-transform: uppercase;
+    letter-spacing: -0.02em;
+    margin-bottom: 24px;
+  }
+
+  .hero h1 em {
+    font-style: normal;
+    color: var(--accent-blue);
+    text-shadow: 0 0 40px rgba(26,140,255,0.5);
+  }
+
+  .hero-desc {
+    font-size: 17px;
+    color: var(--text-secondary);
+    line-height: 1.65;
+    max-width: 580px;
+  }
+
+  .hero-desc strong { color: var(--accent-cyan); font-weight: 600; }
+
+  .hero-stats {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .stat-box {
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    padding: 20px 24px;
+    clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+    position: relative;
+  }
+
+  .stat-box::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, var(--accent-blue), transparent);
+    box-shadow: 0 0 8px var(--accent-blue);
+  }
+
+  .stat-num {
+    font-family: 'Orbitron', monospace;
+    font-size: 32px;
+    font-weight: 800;
+    color: var(--accent-blue);
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    margin-top: 4px;
+  }
+
+  /* ── TOC ── */
+  .toc-bar {
+    position: relative;
+    z-index: 1;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 80px 60px;
+  }
+
+  .toc-inner {
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    padding: 28px 36px;
+    display: flex;
+    gap: 40px;
+    flex-wrap: wrap;
+    align-items: center;
+    clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 16px 100%, 0 calc(100% - 16px));
+  }
+
+  .toc-label {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.25em;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    flex-shrink: 0;
+  }
+
+  .toc-links {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .toc-link {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    padding: 6px 14px;
+    text-decoration: none;
+    text-transform: uppercase;
+    border: 1px solid transparent;
+    transition: all 0.2s;
+    clip-path: polygon(0 0, calc(100% - 5px) 0, 100% 5px, 100% 100%, 5px 100%, 0 calc(100% - 5px));
+  }
+
+  .toc-link.blue  { color: var(--accent-blue);   border-color: rgba(26,140,255,0.25);  background: rgba(26,140,255,0.06);  }
+  .toc-link.cyan  { color: var(--accent-cyan);   border-color: rgba(0,212,255,0.2);   background: rgba(0,212,255,0.05);   }
+  .toc-link.orange{ color: var(--accent-orange); border-color: rgba(255,107,26,0.25); background: rgba(255,107,26,0.06);  }
+  .toc-link.gold  { color: var(--accent-gold);   border-color: rgba(255,184,0,0.25);  background: rgba(255,184,0,0.06);   }
+  .toc-link.purple{ color: var(--accent-purple); border-color: rgba(148,90,255,0.25); background: rgba(148,90,255,0.06); }
+
+  .toc-link:hover { filter: brightness(1.3); transform: translateY(-1px); }
+
+  /* ── MAIN ── */
+  .main {
+    position: relative;
+    z-index: 1;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 80px 120px;
+  }
+
+  /* ── ARTICLE SECTION ── */
+  .article-section {
+    margin-bottom: 80px;
+    scroll-margin-top: 80px;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin-bottom: 36px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--border-subtle);
+    position: relative;
+  }
+
+  .section-icon {
+    width: 44px; height: 44px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    flex-shrink: 0;
+    clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px));
+  }
+
+  .section-meta { flex: 1; }
+
+  .section-tag {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+
+  .section-title {
+    font-family: 'Orbitron', monospace;
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .section-glow-line {
+    position: absolute;
+    bottom: -1px; left: 0;
+    width: 240px; height: 1px;
+  }
+
+  /* COLOR THEMES */
+  .theme-blue  .section-tag { color: var(--accent-blue); }
+  .theme-blue  .section-title { color: var(--text-primary); }
+  .theme-blue  .section-glow-line { background: linear-gradient(90deg, var(--accent-blue), transparent); box-shadow: 0 0 10px var(--accent-blue); }
+
+  .theme-cyan  .section-tag { color: var(--accent-cyan); }
+  .theme-cyan  .section-glow-line { background: linear-gradient(90deg, var(--accent-cyan), transparent); box-shadow: 0 0 10px var(--accent-cyan); }
+
+  .theme-orange .section-tag { color: var(--accent-orange); }
+  .theme-orange .section-glow-line { background: linear-gradient(90deg, var(--accent-orange), transparent); box-shadow: 0 0 10px var(--accent-orange); }
+
+  .theme-gold  .section-tag { color: var(--accent-gold); }
+  .theme-gold  .section-glow-line { background: linear-gradient(90deg, var(--accent-gold), transparent); box-shadow: 0 0 10px var(--accent-gold); }
+
+  .theme-purple .section-tag { color: var(--accent-purple); }
+  .theme-purple .section-glow-line { background: linear-gradient(90deg, var(--accent-purple), transparent); box-shadow: 0 0 10px var(--accent-purple); }
+
+  /* ── CONTENT LAYOUT ── */
+  .content-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 20px;
+  }
+
+  .content-grid.single { grid-template-columns: 1fr; }
+  .content-grid.wide-left { grid-template-columns: 3fr 2fr; }
+
+  /* ── TEXT BLOCKS ── */
+  .text-block {
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    padding: 32px 36px;
+    clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+    line-height: 1.75;
+    font-size: 16px;
+    color: var(--text-secondary);
+    position: relative;
+  }
+
+  .text-block p + p { margin-top: 14px; }
+
+  .text-block strong { color: var(--accent-cyan); font-weight: 600; }
+
+  .text-block .highlight {
+    color: var(--text-primary);
+    font-weight: 500;
+  }
+
+  /* ── INFO CARDS ── */
+  .info-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    padding: 28px;
+    clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .info-card-header {
+    font-family: 'Orbitron', monospace;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  /* ── STAT ROWS ── */
+  .stat-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(26,140,255,0.05);
+  }
+
+  .stat-row:last-child { border-bottom: none; }
+
+  .stat-row-label {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    color: var(--text-dim);
+    text-transform: uppercase;
+  }
+
+  .stat-row-val {
+    font-family: 'Orbitron', monospace;
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  .val-blue   { color: var(--accent-blue); }
+  .val-cyan   { color: var(--accent-cyan); }
+  .val-orange { color: var(--accent-orange); }
+  .val-gold   { color: var(--accent-gold); }
+  .val-green  { color: var(--accent-green); }
+  .val-red    { color: #ff4a4a; }
+
+  /* ── TIP BOXES ── */
+  .tip-box {
+    border-left: 3px solid;
+    padding: 16px 20px;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 13px;
+    line-height: 1.65;
+    letter-spacing: 0.02em;
+  }
+
+  .tip-box.blue   { border-color: var(--accent-blue);   background: rgba(26,140,255,0.05);  color: rgba(180,210,255,0.85); }
+  .tip-box.cyan   { border-color: var(--accent-cyan);   background: rgba(0,212,255,0.05);   color: rgba(160,230,255,0.85); }
+  .tip-box.orange { border-color: var(--accent-orange); background: rgba(255,107,26,0.05);  color: rgba(255,190,140,0.85); }
+  .tip-box.gold   { border-color: var(--accent-gold);   background: rgba(255,184,0,0.05);   color: rgba(255,220,120,0.85); }
+  .tip-box.green  { border-color: var(--accent-green);  background: rgba(0,200,120,0.05);   color: rgba(140,240,190,0.85); }
+  .tip-box.red    { border-color: #ff4a4a;               background: rgba(255,74,74,0.05);   color: rgba(255,180,180,0.85); }
+
+  .tip-label {
+    font-size: 10px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    opacity: 0.6;
+    margin-bottom: 6px;
+  }
+
+  /* ── BULLET LIST ── */
+  .bullet-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    font-size: 15px;
+    color: var(--text-secondary);
+    line-height: 1.6;
+  }
+
+  .bullet-list li {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+
+  .bullet-list li::before {
+    content: '▸';
+    flex-shrink: 0;
+    margin-top: 2px;
+    font-size: 12px;
+  }
+
+  .bullet-list.blue   li::before { color: var(--accent-blue); }
+  .bullet-list.cyan   li::before { color: var(--accent-cyan); }
+  .bullet-list.orange li::before { color: var(--accent-orange); }
+  .bullet-list.gold   li::before { color: var(--accent-gold); }
+  .bullet-list.purple li::before { color: var(--accent-purple); }
+  .bullet-list.green  li::before { color: var(--accent-green); }
+
+  .bullet-list strong { color: var(--text-primary); font-weight: 600; }
+
+  /* ── QUOTE BLOCK ── */
+  .quote-block {
+    border: 1px solid rgba(255,184,0,0.2);
+    background: rgba(255,184,0,0.03);
+    padding: 28px 32px;
+    clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 14px 100%, 0 calc(100% - 14px));
+    position: relative;
+  }
+
+  .quote-block::before {
+    content: '"';
+    position: absolute;
+    top: 10px; left: 20px;
+    font-size: 60px;
+    font-family: 'Orbitron', monospace;
+    color: rgba(255,184,0,0.15);
+    line-height: 1;
+  }
+
+  .quote-text {
+    font-size: 16px;
+    color: rgba(255,220,120,0.8);
+    line-height: 1.7;
+    font-style: italic;
+    padding-left: 16px;
+  }
+
+  /* ── COMPARISON TABLE ── */
+  .compare-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+  }
+
+  .compare-table th {
+    font-family: 'Orbitron', monospace;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    padding: 10px 16px;
+    text-align: left;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .compare-table td {
+    padding: 12px 16px;
+    border-bottom: 1px solid rgba(26,140,255,0.05);
+    color: var(--text-secondary);
+    font-weight: 500;
+    vertical-align: top;
+  }
+
+  .compare-table tr:hover td { background: rgba(26,140,255,0.03); }
+
+  .compare-table .td-label {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    color: var(--text-primary);
+  }
+
+  /* ── FULL-WIDTH CARD ── */
+  .full-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    padding: 36px 40px;
+    clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 16px 100%, 0 calc(100% - 16px));
+    margin-bottom: 20px;
+    font-size: 16px;
+    color: var(--text-secondary);
+    line-height: 1.75;
+  }
+
+  .full-card strong { color: var(--accent-cyan); font-weight: 600; }
+  .full-card p + p { margin-top: 14px; }
+
+  /* ── INLINE TAG ── */
+  .tag {
+    display: inline-block;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    padding: 2px 8px;
+    border: 1px solid currentColor;
+    text-transform: uppercase;
+    vertical-align: middle;
+    margin: 0 3px;
+  }
+
+  .tag.blue   { color: var(--accent-blue);   border-color: rgba(26,140,255,0.4); }
+  .tag.cyan   { color: var(--accent-cyan);   border-color: rgba(0,212,255,0.4); }
+  .tag.orange { color: var(--accent-orange); border-color: rgba(255,107,26,0.4); }
+  .tag.gold   { color: var(--accent-gold);   border-color: rgba(255,184,0,0.4); }
+  .tag.green  { color: var(--accent-green);  border-color: rgba(0,200,120,0.4); }
+  .tag.red    { color: #ff4a4a;               border-color: rgba(255,74,74,0.4); }
+  .tag.purple { color: var(--accent-purple); border-color: rgba(148,90,255,0.4); }
+
+  /* ── INTRO BLOCK ── */
+  .intro-banner {
+    background: var(--bg-card);
+    border: 1px solid rgba(0,212,255,0.15);
+    padding: 36px 40px;
+    margin-bottom: 60px;
+    clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 18px 100%, 0 calc(100% - 18px));
+    position: relative;
+  }
+
+  .intro-banner::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--accent-cyan), transparent);
+    box-shadow: 0 0 16px var(--accent-cyan);
+  }
+
+  .intro-banner p {
+    font-size: 17px;
+    color: var(--text-secondary);
+    line-height: 1.75;
+    max-width: 860px;
+  }
+
+  .intro-banner p + p { margin-top: 12px; }
+  .intro-banner strong { color: var(--accent-cyan); font-weight: 600; }
+
+  /* ── STEP BLOCKS ── */
+  .steps {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .step {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+  }
+
+  .step-num {
+    font-family: 'Orbitron', monospace;
+    font-size: 11px;
+    font-weight: 700;
+    width: 32px; height: 32px;
+    display: flex; align-items: center; justify-content: center;
+    border: 1px solid;
+    flex-shrink: 0;
+    clip-path: polygon(0 0, calc(100% - 5px) 0, 100% 5px, 100% 100%, 5px 100%, 0 calc(100% - 5px));
+  }
+
+  .step-num.blue   { color: var(--accent-blue);   border-color: rgba(26,140,255,0.4); }
+  .step-num.orange { color: var(--accent-orange); border-color: rgba(255,107,26,0.4); }
+  .step-num.gold   { color: var(--accent-gold);   border-color: rgba(255,184,0,0.4); }
+
+  .step-content {
+    font-size: 15px;
+    color: var(--text-secondary);
+    line-height: 1.65;
+    padding-top: 5px;
+  }
+
+  .step-content strong { color: var(--text-primary); font-weight: 600; }
+
+  /* ── REVEAL ANIMATION ── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.55s ease, transform 0.55s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── FOOTER ── */
+  footer {
+    position: relative;
+    z-index: 1;
+    border-top: 1px solid var(--border-subtle);
+    padding: 48px 80px;
+    max-width: 1400px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 24px;
+  }
+
+  .footer-brand {
+    font-family: 'Orbitron', monospace;
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--accent-cyan);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+
+  .footer-note {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 11px;
+    color: var(--text-dim);
+    letter-spacing: 0.1em;
+    text-align: right;
+  }
+
+  @media (max-width: 1000px) {
+    nav { padding: 0 20px; }
+    .hero { grid-template-columns: 1fr; padding: 120px 24px 60px; }
+    .hero-stats { flex-direction: row; }
+    .toc-bar, .main { padding-left: 24px; padding-right: 24px; }
+    .content-grid, .content-grid.wide-left { grid-template-columns: 1fr; }
+    footer { padding: 40px 24px; flex-direction: column; align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+
+<div class="scanlines"></div>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo"><span>★</span> Beyond All Reason <span>★</span></a>
+  <ul class="nav-pills">
+    <li><a href="#intro">Intro</a></li>
+    <li><a href="#skuttle" class="active">Skuttle</a></li>
+    <li><a href="#decoy">Decoy</a></li>
+    <li><a href="#commando">Commando</a></li>
+    <li><a href="#dragons">Dragons</a></li>
+    <li><a href="#halberd">Halberd</a></li>
+    <li><a href="#transports">Transports</a></li>
+    <li><a href="#commands">Commands</a></li>
+    <li><a href="#los">LoS</a></li>
+    <li><a href="#mechanics">Mechanics</a></li>
+    <li><a href="#economy">Economy</a></li>
+    <li><a href="#buildpower">Build Power</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div>
+    <div class="hero-eyebrow">Tactical Field Manual // Community Guide</div>
+    <h1>Tips &amp;<br><em>Strategies</em></h1>
+    <p class="hero-desc">
+      Weniger bekannte und oft übersehene Mechaniken, Einheiten und Strategien für <strong>Beyond All Reason</strong>. Dieser Guide setzt grundlegendes Spielwissen voraus und fokussiert sich auf das Unerforschte.
+    </p>
+  </div>
+  <div class="hero-stats">
+    <div class="stat-box">
+      <div class="stat-num">15</div>
+      <div class="stat-label">Taktik-Kapitel</div>
+    </div>
+    <div class="stat-box" style="--accent-blue: var(--accent-cyan);">
+      <div class="stat-num" style="color:var(--accent-cyan)">Cortex</div>
+      <div class="stat-label">Faction Focus</div>
+    </div>
+    <div class="stat-box" style="--accent-blue: var(--accent-orange);">
+      <div class="stat-num" style="color:var(--accent-orange)">Meta+</div>
+      <div class="stat-label">Beyond The Meta</div>
+    </div>
+  </div>
+</section>
+
+<!-- TOC -->
+<div class="toc-bar">
+  <div class="toc-inner">
+    <span class="toc-label">Jump to</span>
+    <div class="toc-links">
+      <a href="#intro"       class="toc-link blue"  >Introduction</a>
+      <a href="#skuttle"     class="toc-link cyan"  >Skuttle</a>
+      <a href="#decoy"       class="toc-link orange">Decoy Commander</a>
+      <a href="#commando"    class="toc-link gold"  >Commando</a>
+      <a href="#dragons"     class="toc-link purple">Dragons</a>
+      <a href="#halberd"     class="toc-link blue"  >Halberd</a>
+      <a href="#transports"  class="toc-link cyan"  >Transports</a>
+      <a href="#minelayers"  class="toc-link orange">Minelayers</a>
+      <a href="#other-units" class="toc-link gold"  >Weitere Units</a>
+      <a href="#commands"    class="toc-link purple">Commands & Rally</a>
+      <a href="#los"         class="toc-link blue"  >Line of Sight</a>
+      <a href="#targeting"   class="toc-link cyan"  >Targeting &amp; Walls</a>
+      <a href="#explosions"  class="toc-link orange">Explosionen</a>
+      <a href="#mechanics"   class="toc-link cyan"  >Spielmechaniken</a>
+      <a href="#economy"     class="toc-link gold"  >Economy</a>
+      <a href="#buildpower"  class="toc-link purple">Build Power</a>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN -->
+<main class="main">
+
+  <!-- INTRO -->
+  <div id="intro" class="intro-banner reveal">
+    <p>Als relativ neuer Spieler bei Beyond All Reason habe ich das Spiel erkundet, bevor ich die etablierte Meta und die Spielweise anderer kennenlernte. Dabei habe ich effektive Strategien entdeckt, die überraschend selten genutzt werden.</p>
+    <p>Die Spielerbasis ist zu sehr an konventionelle Taktiken gewöhnt — verständlich, da das Ausprobieren neuer Dinge in einem großen Teamspiel riskant sein kann. Dieser Guide zeigt, dass viele Strategien noch <strong>unerforscht oder unterschätzt</strong> sind. Ziel ist nicht, dir beizubringen wie man besser spielt, sondern zu zeigen, wie viel noch zu entdecken ist.</p>
+    <p style="margin-top:14px; font-size:14px; color:var(--text-dim);">Hinweis: Ich spiele hauptsächlich Cortex, aber Armada-spezifische Inhalte wurden ebenfalls berücksichtigt. Da diese Strategien nicht ausgiebig in High-OS-Lobbies getestet wurden, sind die Effektivitätsaussagen als Hypothesen zu verstehen.</p>
+  </div>
+
+  <!-- ───────────────────────────── SKUTTLE ───────────────────────────── -->
+  <section id="skuttle" class="article-section theme-cyan reveal">
+    <div class="section-header">
+      <div class="section-icon">💣</div>
+      <div class="section-meta">
+        <div class="section-tag">Cortex Unit // T2 Bot</div>
+        <div class="section-title">Skuttle Defence</div>
+      </div>
+      <div class="section-glow-line"></div>
+    </div>
+
+    <div class="content-grid wide-left" style="margin-bottom:20px;">
+      <div class="text-block">
+        <p>Stell dir vor: Keine Einheiten, ein Cortex T2 Bot Lab, und ein Dutzend feindliche schwere Panzer nähern sich deiner Basis. Du schreibst "rip" im Chat — aber warum nutzt du keine <strong>Skuttles</strong>?</p>
+        <p>Die gängige Antwort: Sie haben nur Tarnung (Cloak), keine Stealth. Ein Radarblip kann sie töten, bevor sie ihr Ziel erreichen. (Spieler erkennen ihre Stärke unter Wasser, weil es dort oft Lücken im Sonarschutz gibt.)</p>
+        <p>Die entscheidende Frage lautet aber: <strong class="highlight">Hat der Feind Radarabdeckung in deiner Basis?</strong> Wenn nicht — warum keine Skuttles einsetzen? Sie sind gegen teure Einheiten auf Land extrem effektiv, überall wo es keine Radarabdeckung gibt: hinter Hügeln, unter einem Jammer oder in Juno-gedeckten Bereichen.</p>
+        <p>Stelle einfach zwei Skuttles in die Warteschlange. Sie benötigen weniger Baukapazität und sind schneller als Spy Bots. Wenn du die Panzer mit EMP lähmst, kannst du die Skuttles auch zwischen ihnen zur Selbstzerstörung bringen. Der Self-Destruct hat einen riesigen Radius und Schaden — denk aber daran, vorher "Hold Fire" zu setzen!</p>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:16px;">
+        <div class="info-card">
+          <div class="info-card-header" style="color:var(--accent-cyan)">Skuttle Stats</div>
+          <div class="stat-row"><span class="stat-row-label">Kosten</span><span class="stat-row-val val-green">540 Metal</span></div>
+          <div class="stat-row"><span class="stat-row-label">Self-D Schaden</span><span class="stat-row-val val-orange">8.300</span></div>
+          <div class="stat-row"><span class="stat-row-label">Self-D Randschaden</span><span class="stat-row-val val-orange">1.600</span></div>
+          <div class="stat-row"><span class="stat-row-label">Energie (Idle Cloak)</span><span class="stat-row-val val-red">−100 e/s</span></div>
+          <div class="stat-row"><span class="stat-row-label">Energie (Moving)</span><span class="stat-row-val val-red">−400 e/s</span></div>
+          <div class="stat-row"><span class="stat-row-label">Hard Counter</span><span class="stat-row-val val-red">Radar + Pinpointers</span></div>
+        </div>
+        <div class="tip-box cyan">
+          <div class="tip-label">Hard Counter</div>
+          Radar + Pinpointers zählen Skuttles hart. Der Schlüssel ist der Einsatz in Bereichen <em>ohne</em> Radarabdeckung — oder gezieltes Jammen (T2 Jammer hinter Hügeldeckung im Canyoneingang).
+        </div>
+      </div>
+    </div>
+
+    <div class="content-grid" style="margin-bottom:20px;">
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        <div class="info-card">
+          <div class="info-card-header" style="color:var(--accent-cyan)">Ideale Einsatzorte</div>
+          <ul class="bullet-list cyan">
+            <li><strong>Hinter Hügeln</strong> — Kein Radar-LoS, Panzer müssen hindurch</li>
+            <li><strong>Unter T2 Jammer</strong> — Radarabdeckung aktiv blocken</li>
+            <li><strong>Juno-abgedeckte Bereiche</strong> — Juno blockiert Zielerfassung</li>
+            <li><strong>Glitter's Canyon</strong> — Marauder-Angriffe effektiv abwehren</li>
+            <li><strong>Isthmus Shore</strong> — Masse-Angriffe kontern</li>
+            <li><strong>Underwater</strong> — Sonar-Lücken ausnutzen</li>
+          </ul>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        <div class="info-card">
+          <div class="info-card-header" style="color:var(--accent-cyan)">Vergleich: Skuttle vs Spy Bot</div>
+          <table class="compare-table">
+            <tr><th>Eigenschaft</th><th>Skuttle</th><th>Spy Bot</th></tr>
+            <tr><td class="td-label">Bauzeit</td><td>Schneller</td><td>Langsamer</td></tr>
+            <tr><td class="td-label">Build Power</td><td>Weniger nötig</td><td>Mehr nötig</td></tr>
+            <tr><td class="td-label">Bewegung</td><td>Schneller</td><td>Langsamer</td></tr>
+            <tr><td class="td-label">Tarnung</td><td>Cloak only</td><td>Stealth</td></tr>
+            <tr><td class="td-label">Kosten</td><td style="color:var(--accent-green)">540 Metal</td><td>Mehr</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="content-grid" style="margin-bottom:20px;">
+      <div class="tip-box blue">
+        <div class="tip-label">💡 Tip: Pref State Widget</div>
+        Mit dem 'pref state' Widget (Standard-Widget) aktiviert: Ctrl+Klick auf den Fire-Mode-Button des Skuttles — alle danach gebauten Skuttles haben "Hold Fire" standardmäßig aktiv.
+      </div>
+      <div class="tip-box cyan">
+        <div class="tip-label">💡 Tip: Self-D in der Warteschlange</div>
+        Self-Detonation kann in die Befehlskette eingereiht werden. Bewege-Befehl ausgeben, dann Shift+Ctrl+D. Mit dem "Wait"- oder "Gather and Wait"-Befehl kannst du gleichzeitig mehrere Bereiche ohne Micro angreifen.
+      </div>
+    </div>
+
+    <div class="quote-block">
+      <p class="quote-text">Ein Skuttle kann potenziell ein ganzes Dutzend Marauder auf einmal vernichten — es ist wie eine extrem schwere Mine, die sich auch noch bewegen kann. Und das für nur 540 Metal.</p>
+    </div>
+  </section>
+
+  <!-- ───────────────────────────── DECOY ───────────────────────────── -->
+  <section id="decoy" class="article-section theme-orange reveal">
+    <div class="section-header">
+      <div class="section-icon">🤖</div>
+      <div class="section-meta">
+        <div class="section-tag">Cortex Unit // T2 Bot</div>
+        <div class="section-title">Decoy Commander</div>
+      </div>
+      <div class="section-glow-line"></div>
+    </div>
+
+    <div class="full-card" style="border-color:rgba(255,107,26,0.15);">
+      <p>Der Decoy Commander ist eine extrem unterschätzte Einheit. Dieser günstige Allrounder <span class="tag orange">750 Metal</span> kann Radar bereitstellen, Gebäude wie LLTs und Minen bauen, reparieren, reclaimen, produziert 15 Energie pro Sekunde, tarnt sich günstig, macht überraschenden Schaden mit seiner gefälschten D-Gun und seinem Laser, kapert feindliche Einheiten sogar getarnt — und sieht aus wie ein echter Commander.</p>
+      <p>Die meisten Spieler nutzen Decoys nicht, weil andere Einheiten einzelne Jobs effizienter erledigen. <strong>Aber die Vielseitigkeit des Decoys ist sein eigentlicher Wert.</strong></p>
+    </div>
+
+    <div class="content-grid wide-left" style="margin-bottom:20px;">
+      <div style="display:flex;flex-direction:column;gap:16px;">
+
+        <div class="info-card" style="border-color:rgba(255,107,26,0.15);">
+          <div class="info-card-header" style="color:var(--accent-orange)">Decoy vs Alternativen</div>
+          <table class="compare-table">
+            <tr><th>Vergleich</th><th>Decoy</th><th>Alternative</th></tr>
+            <tr>
+              <td class="td-label">vs Res Bot</td>
+              <td style="color:var(--text-primary)">17× mehr HP, kann LLT-Wracks reclaimen</td>
+              <td>Schneller, Stealth</td>
+            </tr>
+            <tr>
+              <td class="td-label">vs Twitcher (Repair)</td>
+              <td style="color:var(--text-primary)">Mehr HP, kann fliehen wenn getarnt</td>
+              <td>Billiger</td>
+            </tr>
+            <tr>
+              <td class="td-label">vs Bull (Combat)</td>
+              <td style="color:var(--text-primary)">Heilt Bulls, Radar, Laser-DPS &gt; Bull</td>
+              <td>Weniger Micro nötig</td>
+            </tr>
+            <tr>
+              <td class="td-label">Metal/HP Verhältnis</td>
+              <td style="color:var(--accent-green)">~0.2 (wie Bull)</td>
+              <td>Ähnlich</td>
+            </tr>
+          </table>
+        </div>
+
+        <div class="text-block">
+          <p>Mit einem Decoy kannst du getarnt zu einer LLT laufen und das Wrack darunter reclaimen. Unklar? Klar — aber mit <strong>3.700 HP</strong> wen interessiert's? Du kannst die LLT sogar mit einer Mine oder dem Laser zerstören oder kapern, falls der Feind keine Pinpointers hat.</p>
+          <p>Twitcher sind toll beim Reparieren, aber ein paar verirrte Artillerieschüsse zerstören sie. Der Decoy hat mehr HP und Baukapazität — und wenn es kritisch wird, einfach tarnen und zurückziehen.</p>
+        </div>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:16px;">
+        <div class="info-card" style="border-color:rgba(255,107,26,0.15);">
+          <div class="info-card-header" style="color:var(--accent-orange)">Decoy Stats</div>
+          <div class="stat-row"><span class="stat-row-label">Kosten</span><span class="stat-row-val val-orange">750 Metal</span></div>
+          <div class="stat-row"><span class="stat-row-label">HP</span><span class="stat-row-val val-green">3.700</span></div>
+          <div class="stat-row"><span class="stat-row-label">Energie Produktion</span><span class="stat-row-val val-cyan">+15 e/s</span></div>
+          <div class="stat-row"><span class="stat-row-label">HP vs Res Bot</span><span class="stat-row-val val-orange">17× mehr</span></div>
+          <div class="stat-row"><span class="stat-row-label">Radar</span><span class="stat-row-val val-green">✓ Ja</span></div>
+          <div class="stat-row"><span class="stat-row-label">Capture</span><span class="stat-row-val val-green">✓ Auch getarnt</span></div>
+          <div class="stat-row"><span class="stat-row-label">Fake D-Gun</span><span class="stat-row-val val-orange">✓ Täuscht Feind</span></div>
+        </div>
+        <div class="tip-box orange">
+          <div class="tip-label">Meta-Lücke</div>
+          Es ist verblüffend: In keinem Replay oder Cast wurde je ein Decoy als tatsächlicher Köder eingesetzt — selbst in Turnieren, wo Teams per Chat "letzter Commander, verstecken!" schreiben, baut niemand einen Decoy.
+        </div>
+      </div>
+    </div>
+
+    <div class="content-grid" style="margin-bottom:20px;">
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        <div class="info-card" style="border-color:rgba(255,107,26,0.15);">
+          <div class="info-card-header" style="color:var(--accent-orange)">Kreative Einsatzmöglichkeiten</div>
+          <ul class="bullet-list orange">
+            <li><strong>Als Köder im Angriff:</strong> 7 Fiends + 1 Decoy &gt; 10 Fiends — der Feind fokussiert den "Commander"</li>
+            <li><strong>EMP-Combo:</strong> Spy Bot EMP → getarnt einlaufen → schwere Mine platzieren → Survivor reclaimen</li>
+            <li><strong>T3-Support:</strong> Getarnt neben T3-Einheit, Radar-Schutz gegen D-Gun, Wracks danach reclaimen</li>
+            <li><strong>Isthmus Sea:</strong> Missile-Ships und Frigates haben kein Sonar — Decoy kann sie einfach kapern</li>
+            <li><strong>Fake D-Gun:</strong> Absichtlich danebenschießen → Feind lernt nicht, dass es fake ist</li>
+            <li><strong>Radar zerstört?</strong> Getarnt einschleichen, Backline mit Minen oder Captures verwüsten</li>
+          </ul>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        <div class="info-card" style="border-color:rgba(255,107,26,0.15);">
+          <div class="info-card-header" style="color:var(--accent-orange)">Decoy vs 5 Twitcher</div>
+          <div class="steps">
+            <div class="step">
+              <div class="step-num orange">A</div>
+              <div class="step-content"><strong>5 Twitcher:</strong> Viel Baukapazität, schnell, aber zerbrechlich. Kein Radar, kein Combat.</div>
+            </div>
+            <div class="step">
+              <div class="step-num orange">B</div>
+              <div class="step-content"><strong>2 Twitcher + 1 Decoy:</strong> Ähnliche Baukapazität + Radar + mehr HP + DPS + Versatilität. Nur 50% teurer pro Build Power.</div>
+            </div>
+          </div>
+        </div>
+        <div class="tip-box orange">
+          <div class="tip-label">Wichtigster Punkt</div>
+          Decoys können ihren Kostenwert in Situationen reclaimen, wo andere Einheiten nicht hinkommen. Das allein rechtfertigt die Investition.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────────────────────── COMMANDO ───────────────────────────── -->
+  <section id="commando" class="article-section theme-gold reveal">
+    <div class="section-header">
+      <div class="section-icon">🕵️</div>
+      <div class="section-meta">
+        <div class="section-tag">Cortex Unit // Spezialist</div>
+        <div class="section-title">Commando</div>
+      </div>
+      <div class="section-glow-line"></div>
+    </div>
+
+    <div class="full-card" style="border-color:rgba(255,184,0,0.15);">
+      <p>Der Commando ist eine einzigartige Einheit, die schwer effektiv einzusetzen ist. Oft scheint er eine Verschwendung von Metal. Aber er verdient mehr Aufmerksamkeit: Er ist die einzige Einheit, die Radar in einem ausreichend großen Bereich jammed, ohne von Juno zerstört zu werden. Gleichzeitig bietet er Radar und kann reparieren.</p>
+      <p>Außerdem ist er die einzige Nicht-Schiff-Einheit, die im Wasser jammt — gelegentlich entscheidend, um Decoy-Commander, Skuttles oder andere amphibische Einheiten vor Sonar zu verbergen.</p>
+    </div>
+
+    <div class="content-grid" style="margin-bottom:20px;">
+      <div style="display:flex;flex-direction:column;gap:16px;">
+        <div class="info-card" style="border-color:rgba(255,184,0,0.15);">
+          <div class="info-card-header" style="color:var(--accent-gold)">Commando Fähigkeiten</div>
+          <ul class="bullet-list gold">
+            <li><strong>Radar-Jamming:</strong> Einzige Nicht-Schiff-Einheit mit großem Jammer-Radius</li>
+            <li><strong>Juno-Resistent:</strong> Wird nicht von Juno zerstört</li>
+            <li><strong>Amphibisch:</strong> Kann im Wasser jammen (einzigartig)</li>
+            <li><strong>Scout Planes / Transporte bauen:</strong> Inkl. große Baureichweite</li>
+            <li><strong>Mines:</strong> Minen legen, auch im Backline-Einsatz</li>
+            <li><strong>Dragon's Maw:</strong> Durch Reichweite von sicherer Position bauen</li>
+            <li><strong>Überlebt Transport-Absturz:</strong> Kann im Backline weiteroperieren</li>
+            <li><strong>Schnell + Heilend:</strong> Hält zufälligen Artilleriebeschuss aus</li>
+          </ul>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:16px;">
+        <div class="info-card" style="border-color:rgba(255,184,0,0.15);">
+          <div class="info-card-header" style="color:var(--accent-gold)">Glitters Map — Commando Aktionsplan</div>
+          <div class="steps">
+            <div class="step">
+              <div class="step-num gold">1</div>
+              <div class="step-content"><strong>Jammer auf Hügel bauen</strong> — deckt Canyoneingang ab</div>
+            </div>
+            <div class="step">
+              <div class="step-num gold">2</div>
+              <div class="step-content"><strong>Transport bauen</strong> — Artillerie auf den Hügel transportieren</div>
+            </div>
+            <div class="step">
+              <div class="step-num gold">3</div>
+              <div class="step-content"><strong>Minen legen</strong> — Spiders am Aufsteigen hindern</div>
+            </div>
+            <div class="step">
+              <div class="step-num gold">4</div>
+              <div class="step-content"><strong>Cameras / Scouts</strong> — Sichtfeld aufbauen</div>
+            </div>
+            <div class="step">
+              <div class="step-num gold">5</div>
+              <div class="step-content"><strong>Transport Drop</strong> — Backline des Feindes mit Minen zerstören</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="content-grid" style="margin-bottom:20px;">
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        <div class="info-card" style="border-color:rgba(255,184,0,0.15);">
+          <div class="info-card-header" style="color:var(--accent-gold)">Commando-Rush: Cortex vs Marauder-Rush</div>
+          <table class="compare-table">
+            <tr><th>Strategie</th><th>Marauder Rush (Armada)</th><th>Commando Rush (Cortex)</th></tr>
+            <tr><td class="td-label">Kosten</td><td>~17.600 Metal (T3 Lab + 10 Marauder)</td><td style="color:var(--accent-green)">~Hälfte davon</td></tr>
+            <tr><td class="td-label">Benötigt Lab</td><td>Ja (T3)</td><td style="color:var(--accent-green)">Nein (nur 1 Twitcher)</td></tr>
+            <tr><td class="td-label">Timing</td><td>Spät</td><td style="color:var(--accent-green)">Früher umsetzbar</td></tr>
+            <tr><td class="td-label">Angriffsziele</td><td>Hauptvorstoß</td><td style="color:var(--accent-cyan)">Verteilt: Hilltop, Islands, Backline, Geo</td></tr>
+            <tr><td class="td-label">Gegenmaßnahmen</td><td>AA, T2 Verteidigung</td><td>Schwierig ohne spez. Units</td></tr>
+          </table>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        <div class="tip-box gold">
+          <div class="tip-label">Optimaler Einsatzzeitpunkt</div>
+          Der perfekte Moment: Wenn du als Backline-Spieler deinen ersten Afus baust. Du hast dann nichts anderes zu tun. Baue einen Twitcher (der Commandos bauen kann), reclaime das Lab und micro die Commandos während der Afus läuft.
+        </div>
+        <div class="tip-box orange">
+          <div class="tip-label">Commando wie ein Nuke denken</div>
+          Commandos sind wie Nukes: Gelegentlich wertlos, aber mit Vorbereitung (Scouts, Timing, Fighters als Escort) können sie enormen Wert liefern. Über eine große Anzahl Versuche sind sie möglicherweise effizienter als Fiends, Bombing Runs oder Marauder-Rushes — aber niemand investiert genug um es zu testen.
+        </div>
+      </div>
+    </div>
+
+    <div class="quote-block" style="border-color:rgba(255,184,0,0.2);">
+      <p class="quote-text">Wenn du in fast jedem Cast eine Gelegenheit siehst, wo ein Commando enormen Wert hätte — aber niemand ihn baut — liegt es nicht daran, dass Commandos schlecht sind. Es liegt daran, dass niemand sie genug erprobt hat, um ihre wahre Stärke zu erkennen.</p>
+    </div>
+  </section>
+
+  <!-- ───────────────────────────── DRAGONS ───────────────────────────── -->
+  <section id="dragons" class="article-section theme-purple reveal">
+    <div class="section-header">
+      <div class="section-icon">🐉</div>
+      <div class="section-meta">
+        <div class="section-tag">Air Unit // T3 Strategic</div>
+        <div class="section-title">Dragons — Taktische Luftüberlegenheit</div>
+      </div>
+      <div class="section-glow-line"></div>
+    </div>
+
+    <div class="full-card" style="border-color:rgba(148,90,255,0.15);">
+      <p>Im Gegensatz zu den bisher genannten Einheiten werden Dragons durchaus genutzt — jedoch auf limitierte Weise: Wenn ein Spieler eine riesige Economy und Luftkontrolle hat, baut er 5+ Dragons für einen Massenangriff auf die feindliche Economy.</p>
+      <p>Aber Dragons können <strong>so viel mehr</strong>: Sie können genutzt werden, um Luftkontrolle zu erlangen und als Support/Raiding-Einheiten. Die Kernidee ist, den großen HP-Pool der Dragons nicht zum Tanken auf dem Weg zur feindlichen Economy zu nutzen, sondern um sicherzustellen, dass sie lange genug überleben, um in verschiedenen Rollen Wert zu generieren.</p>
+    </div>
+
+    <div class="content-grid" style="margin-bottom:20px;">
+      <div style="display:flex;flex-direction:column;gap:16px;">
+        <div class="info-card" style="border-color:rgba(148,90,255,0.15);">
+          <div class="info-card-header" style="color:var(--accent-purple)">Dragon Frontline Strategie — Ablauf</div>
+          <div class="steps">
+            <div class="step">
+              <div class="step-num" style="color:var(--accent-purple);border-color:rgba(148,90,255,0.4);">1</div>
+              <div class="step-content"><strong>Setup nahe der Frontline:</strong> Repair Pad + AA Flaks + ggf. Long-Range AA bauen</div>
+            </div>
+            <div class="step">
+              <div class="step-num" style="color:var(--accent-purple);border-color:rgba(148,90,255,0.4);">2</div>
+              <div class="step-content"><strong>Dragon konfigurieren:</strong> Rückzug bei 80% HP einstellen</div>
+            </div>
+            <div class="step">
+              <div class="step-num" style="color:var(--accent-purple);border-color:rgba(148,90,255,0.4);">3</div>
+              <div class="step-content"><strong>Ersten Dragon schicken:</strong> Nahe dem Setup zur feindlichen Frontline — sofort zurückziehen wenn feindlicher Air-Player reagiert</div>
+            </div>
+            <div class="step">
+              <div class="step-num" style="color:var(--accent-purple);border-color:rgba(148,90,255,0.4);">4</div>
+              <div class="step-content"><strong>Aftermath ausnutzen:</strong> Feindlicher Air-Player verliert während der Verfolgung die meisten Jäger über deiner AA</div>
+            </div>
+            <div class="step">
+              <div class="step-num" style="color:var(--accent-purple);border-color:rgba(148,90,255,0.4);">5</div>
+              <div class="step-content"><strong>Dragon zurückschicken</strong> (oder neuen bauen) um Frontline schnell zu zerstören, während Feind keine Jäger hat</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:16px;">
+        <div class="info-card" style="border-color:rgba(148,90,255,0.15);">
+          <div class="info-card-header" style="color:var(--accent-purple)">Warum diese Strategie funktioniert</div>
+          <ul class="bullet-list purple">
+            <li><strong>Sharpshooter-Counter:</strong> Dragons töten Sharpshooters in Sekunden — Einheiten die sonst kaum zu erreichen sind (hinter Jamming)</li>
+            <li><strong>80% Rückzug:</strong> Nur wirklich vulnerabel für T2-Jäger, die alle schon gestorben sind</li>
+            <li><strong>Feind überschätzt benötigte Jäger:</strong> Schickt zu viele über deine AA oder tötet den Dragon nicht</li>
+            <li><strong>Holistische Wertberechnung:</strong> Metal, das Feind für Jäger + statische AA + mobile AA ausgibt</li>
+            <li><strong>LoS + Frontline-Push:</strong> Tötet Radar, Artillerie, Res Bots vor Reaktion → Pushgelegenheit</li>
+            <li><strong>Zwingt zu AA-Ausgaben:</strong> Feind baut AA statt Frontline-Units</li>
+          </ul>
+        </div>
+        <div class="info-card" style="border-color:rgba(148,90,255,0.15);">
+          <div class="info-card-header" style="color:var(--accent-purple)">Dragon Kosten-Nutzen</div>
+          <div class="stat-row"><span class="stat-row-label">Kostet so viel wie</span><span class="stat-row-val" style="color:var(--accent-purple)">40 T2 Jäger</span></div>
+          <div class="stat-row"><span class="stat-row-label">Feind verliert oft</span><span class="stat-row-val val-orange">~40 Jäger</span></div>
+          <div class="stat-row"><span class="stat-row-label">Rückzug bei</span><span class="stat-row-val val-green">80% HP</span></div>
+          <div class="stat-row"><span class="stat-row-label">Wenn zu viel AA</span><span class="stat-row-val val-cyan">Woanders verschieben</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="content-grid" style="margin-bottom:20px;">
+      <div class="tip-box" style="border-color:var(--accent-purple);background:rgba(148,90,255,0.05);color:rgba(210,180,255,0.85);">
+        <div class="tip-label">Psychologischer Effekt</div>
+        Feindliche Air-Player werden wahrscheinlich keine Bombing Runs machen oder ihre Economy verbessern, solange deine Dragons in der Luft sind — sie werden sich stattdessen auf das Produzieren von so vielen Jägern wie möglich konzentrieren.
+      </div>
+      <div class="tip-box" style="border-color:#ff4a4a;background:rgba(255,74,74,0.05);color:rgba(255,180,180,0.85);">
+        <div class="tip-label">Einziger effektiver Counter</div>
+        Der feindliche Air-Player ignoriert deine Dragons komplett und schickt Bomber auf deine Economy — aber stell dir vor, wie dein Team reagieren würde, wenn er als Air-Player einfach Dragons ignoriert, die euch belästigen.
+      </div>
+    </div>
+
+    <div class="quote-block" style="border-color:rgba(148,90,255,0.25);background:rgba(148,90,255,0.03);">
+      <p class="quote-text" style="color:rgba(200,170,255,0.8);">Dragons sind zu gut, um sie nur als Late-Game-Massen-Nuke einzusetzen. Mit dem richtigen Setup, Repair Pad und 80%-Rückzug können sie die gesamte Luftdynamik eines Spiels verändern — von Anfang an.</p>
+    </div>
+  </section>
+
+
+  <!-- ───────────────────────────── DRAGONS EXTENDED ───────────────────────────── -->
+  <!-- Dragon extended content: Tremor Trap, cost analysis -->
+  <section id="dragons-ext" class="article-section theme-purple reveal">
+    <div class="section-header">
+      <div class="section-icon">💡</div>
+      <div class="section-meta">
+        <div class="section-tag">Verwandte Strategie</div>
+        <div class="section-title">Tremor-Falle &amp; Dragon Kosten-Analyse</div>
+      </div>
+      <div class="section-glow-line"></div>
+    </div>
+
+    <div class="content-grid" style="margin-bottom:20px;">
+      <div class="text-block" style="border-color:rgba(148,90,255,0.15);">
+        <p>Die Dragon-Strategie funktioniert hauptsächlich, weil Dragons als sehr wichtige Ziele gelten — der Feind versucht sie um jeden Preis zu töten, sobald er sie sieht. Es gibt viele ähnliche Strategien mit Einheiten, die der Feind schnell und unüberlegt angreift.</p>
+        <p>Beispiel: Der <strong>Tremor</strong>. Wenn Spieler einen Tremor entdecken, wird er fast sicher von allem in der Nähe angegriffen. Was wenn dieser Tremor beginnt zu schießen, nachdem Minen, versteckte Skuttles und vielleicht ein getarnter Commander in der Nähe positioniert wurden? Eine solche Falle kann die hohen Kosten des Tremors leicht zurückzahlen — genau wie die AA-Falle den Dragon-Wert zurückzahlt.</p>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:16px;">
+        <div class="info-card" style="border-color:rgba(148,90,255,0.15);">
+          <div class="info-card-header" style="color:var(--accent-purple)">Dragon: Echte Kostenrechnung</div>
+          <div class="stat-row"><span class="stat-row-label">Naive Berechnung</span><span class="stat-row-val" style="color:var(--accent-purple)">= 40 T2 Jäger</span></div>
+          <div class="stat-row"><span class="stat-row-label">Build Power Bedarf</span><span class="stat-row-val val-green">~⅓ von 40 Jägern</span></div>
+          <div class="stat-row"><span class="stat-row-label">Energie/Metal Ratio</span><span class="stat-row-val val-green">Viel günstiger</span></div>
+          <div class="stat-row"><span class="stat-row-label">Con-Türme gespart</span><span class="stat-row-val val-cyan">→ Repair Pad + AA</span></div>
+          <div class="stat-row"><span class="stat-row-label">Worst Case</span><span class="stat-row-val val-orange">Beide verlieren Metal</span></div>
+          <div class="stat-row"><span class="stat-row-label">Best Case</span><span class="stat-row-val val-green">Dragon überlebt, Feind −40 Jäger</span></div>
+        </div>
+        <div class="tip-box" style="border-color:var(--accent-purple);background:rgba(148,90,255,0.05);color:rgba(210,180,255,0.85);">
+          <div class="tip-label">Moraleffekt</div>
+          In allen Welcome-Lobbies ist der Moraleffekt so groß, dass sich der Autor schlechter fühlt, diese Taktik zu nutzen — "es ist nicht fair."
+        </div>
+      </div>
+    </div>
+    <div class="tip-box red" style="border-color:#ff6b6b;">
+      <div class="tip-label">⚠ Einziger bekannter Nachteil</div>
+      Du wirst nicht scouten können wegen der gesamten AA, die alles hinter der feindlichen Frontline verbirgt — das kann gefährlich sein. Alles hinter der feindlichen Frontline bleibt für dich und dein Team unbekannt.
+    </div>
+  </section>
+
+  <!-- ───────────────────────────── HALBERD ───────────────────────────── -->
+  <section id="halberd" class="article-section theme-blue reveal">
+    <div class="section-header">
+      <div class="section-icon">⚓</div>
+      <div class="section-meta">
+        <div class="section-tag">Hover Unit // T1 Hovercraft</div>
+        <div class="section-title">Halberd &amp; Mangonel</div>
+      </div>
+      <div class="section-glow-line"></div>
+    </div>
+
+    <div class="full-card" style="border-color:rgba(26,140,255,0.15);">
+      <p>Es ist allgemein akzeptiert, dass der <strong>Salamander</strong> eine großartige Einheit ist — obwohl T2, kann er früh in einem Amphibious Complex gebaut werden und ist gut gegen Spam. Gleichzeitig gilt der Bau einer Hovercraft-Plattform als sehr schlechte Idee — auf vielen Karten fast unmöglich zu rechtfertigen.</p>
+      <p>Wie können beide Aussagen gleichzeitig wahr sein, wenn es eine Hover-Einheit namens <strong>Halberd</strong> (und Mangonel) gibt?</p>
+    </div>
+
+    <div class="content-grid wide-left" style="margin-bottom:20px;">
+      <div style="display:flex;flex-direction:column;gap:16px;">
+        <div class="info-card" style="border-color:rgba(26,140,255,0.15);">
+          <div class="info-card-header" style="color:var(--accent-blue)">Halberd vs T1 Einheiten</div>
+          <table class="compare-table">
+            <tr><th>Einheit</th><th>HP</th><th>Kosten vs Halberd</th><th>Halberd gewinnt?</th></tr>
+            <tr><td class="td-label">Brute (schwerste T1)</td><td>1.970</td><td>Teurer</td><td style="color:var(--accent-green)">✓ Ja</td></tr>
+            <tr><td class="td-label">Salamander (T2!)</td><td>~2.100</td><td>Teurer</td><td style="color:var(--accent-green)">✓ 1vs2</td></tr>
+            <tr><td class="td-label">6× Thug</td><td>6×~600</td><td>Teurer</td><td style="color:var(--accent-green)">✓ Ja</td></tr>
+            <tr><td class="td-label">18× Grunt</td><td>18×~200</td><td>Teurer</td><td style="color:var(--accent-cyan)">⚠ Knapp</td></tr>
+            <tr><td class="td-label">3× Brute</td><td>3×1970</td><td>Teurer</td><td style="color:var(--accent-green)">✓ Ja</td></tr>
+            <tr><td class="td-label">Cataphract (T3!)</td><td>Weniger!</td><td>50% teurer</td><td style="color:var(--accent-orange)">★ T1 schlägt T3</td></tr>
+          </table>
+        </div>
+        <div class="text-block" style="font-size:15px;">
+          <p>Der <strong>Halberd hat 4.350 HP</strong> — mehr als jede andere T1-Einheit. Und er ist günstiger als alle obigen Alternativen.</p>
+          <p>Vor ca. 10 Minuten ist dein Commander dabei, Einheiten zu reparieren — es ist viel einfacher und effizienter, <strong>eine sehr schwere Einheit</strong> zu reparieren als ein Dutzend kleine.</p>
+          <p>Meistens ist es keine gute Idee, <em>mit</em> einer Hovercraft-Plattform zu beginnen, da Lab und Hover-Con energieaufwändiger sind als ein Bot Lab. Aber wenn du Bot-Cons und Energieeinkommen hast, ist der Wechsel zu Hovercrafts einfach und günstig — nicht einmal permanent, nur um einen Halberd und ein paar Mangonels zu bauen, bevor du zu T2 übergehst.</p>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:16px;">
+        <div class="info-card" style="border-color:rgba(26,140,255,0.15);">
+          <div class="info-card-header" style="color:var(--accent-blue)">Halberd Stats</div>
+          <div class="stat-row"><span class="stat-row-label">HP</span><span class="stat-row-val val-green">4.350</span></div>
+          <div class="stat-row"><span class="stat-row-label">Tier</span><span class="stat-row-val val-cyan">T1</span></div>
+          <div class="stat-row"><span class="stat-row-label">Typ</span><span class="stat-row-val" style="color:var(--accent-blue)">Hover</span></div>
+          <div class="stat-row"><span class="stat-row-label">Range</span><span class="stat-row-val val-orange">300</span></div>
+          <div class="stat-row"><span class="stat-row-label">Counter</span><span class="stat-row-val val-red">D-Gun, kurze Range</span></div>
+          <div class="stat-row"><span class="stat-row-label">Vergleich Cataphract</span><span class="stat-row-val val-orange">T3, 50% teurer, weniger HP!</span></div>
+        </div>
+        <div class="info-card" style="border-color:rgba(26,140,255,0.15);">
+          <div class="info-card-header" style="color:var(--accent-blue)">Mangonel Stats</div>
+          <div class="stat-row"><span class="stat-row-label">Typ</span><span class="stat-row-val val-cyan">Hover Rocket Launcher</span></div>
+          <div class="stat-row"><span class="stat-row-label">Range</span><span class="stat-row-val val-green">700</span></div>
+          <div class="stat-row"><span class="stat-row-label">vs Wolverine (Artillery)</span><span class="stat-row-val val-green">+50% DPS, größeres LOS</span></div>
+          <div class="stat-row"><span class="stat-row-label">Rückwärts schießen</span><span class="stat-row-val val-green">✓ Ja (Wolverine: Nein)</span></div>
+          <div class="stat-row"><span class="stat-row-label">Isthmus Geo</span><span class="stat-row-val val-cyan">Von Wasser erreichbar</span></div>
+        </div>
+        <div class="tip-box blue">
+          <div class="tip-label">Combo-Idee</div>
+          Ein Halberd an der Front, vom Commander repariert, mit Mangonels dahinter (Range 700) — wie soll der Feind damit umgehen? Spoiler: Wahrscheinlich gar nicht, weil der Moment, wo du dein Hover Lab baust, ein Votekick gegen dich startet.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────────────────────── TRANSPORTS ───────────────────────────── -->
+  <section id="transports" class="article-section theme-cyan reveal">
+    <div class="section-header">
+      <div class="section-icon">✈️</div>
+      <div class="section-meta">
+        <div class="section-tag">Air Unit // Utility</div>
+        <div class="section-title">Transports — Mehr als nur Commander-Carrier</div>
+      </div>
+      <div class="section-glow-line"></div>
+    </div>
+
+    <div class="full-card" style="border-color:rgba(0,212,255,0.15);">
+      <p>Transports werden genutzt, um Konstrukteure oder Commander zu tragen — aber warum nicht mehr damit transportieren? <strong>Zwei Centurions</strong> können ihren Metal-Wert in Grunts (15 Grunts) töten. Trage einfach ein paar davon in die feindliche Backline.</p>
+      <p>Was könnte ein Spieler tun, wenn du frühzeitig zwei Centurions mit einem Transport in seine Basis droppst? Wenn du einen Comm-Bomb ausführen kannst, kannst du auch das — und ein Comm-Bomb ist riskanter und verschenkt bei Erfolg noch 1.250 Metal an den Feind.</p>
+    </div>
+
+    <div class="content-grid" style="margin-bottom:20px;">
+      <div style="display:flex;flex-direction:column;gap:16px;">
+        <div class="info-card" style="border-color:rgba(0,212,255,0.15);">
+          <div class="info-card-header" style="color:var(--accent-cyan)">Was man transportieren kann</div>
+          <ul class="bullet-list cyan">
+            <li><strong>2× Centurion (early drop):</strong> Töten ~15 Grunts, nur ein Transport + 2 Units nötig</li>
+            <li><strong>Minelayer (Trapper):</strong> An erwarteter Frontline oder Geo-Spot absetzen und Minen legen</li>
+            <li><strong>Sumo:</strong> Direkt in eine ungeschützte Basis — zerstört Afus ohne viele Bomber</li>
+            <li><strong>Twin Guard:</strong> Effektiv gegen Gebäude ohne Bodeneinheiten</li>
+            <li><strong>Twitchers (Minen):</strong> Minen in Backline legen</li>
+            <li><strong>Commando:</strong> Mit Mines in die Backline — überlebt Transport-Absturz</li>
+            <li><strong>Halberd:</strong> Für überraschende Drop-Angriffe</li>
+          </ul>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:16px;">
+        <div class="info-card" style="border-color:rgba(0,212,255,0.15);">
+          <div class="info-card-header" style="color:var(--accent-cyan)">T2 Transport vs T2 Bomber</div>
+          <div class="stat-row"><span class="stat-row-label">Kosten/Geschwindigkeit</span><span class="stat-row-val val-cyan">Vergleichbar</span></div>
+          <div class="stat-row"><span class="stat-row-label">Afus zerstören</span><span class="stat-row-val val-orange">Bomber: viele nötig</span></div>
+          <div class="stat-row"><span class="stat-row-label">Afus mit Transport</span><span class="stat-row-val val-green">1 Transport reicht oft</span></div>
+          <div class="stat-row"><span class="stat-row-label">Drop-Präzision</span><span class="stat-row-val val-green">Überall in der Nähe</span></div>
+          <div class="stat-row"><span class="stat-row-label">Bomber Präzision</span><span class="stat-row-val val-orange">Direkt auf Afus nötig</span></div>
+        </div>
+        <div class="tip-box cyan">
+          <div class="tip-label">Bonus: T2 Mex bauen</div>
+          Du kannst Transports auch nutzen, um T2-Mexes mit einer langen Warteschlange zu bauen — schnell und ohne Einheiten in Gefahr zu bringen.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────────────────────── MINELAYERS ───────────────────────────── -->
+  <section id="minelayers" class="article-section theme-orange reveal">
+    <div class="section-header">
+      <div class="section-icon">🕵</div>
+      <div class="section-meta">
+        <div class="section-tag">Vehicle // Stealth Utility</div>
+        <div class="section-title">Minelayers — Die unterschätzte Raiding-Einheit</div>
+      </div>
+      <div class="section-glow-line"></div>
+    </div>
+
+    <div class="content-grid wide-left" style="margin-bottom:20px;">
+      <div class="text-block" style="border-color:rgba(255,107,26,0.15);">
+        <p>Günstig (~60 Metal), schnell, mit Stealth und kann Minen legen und Beholder bauen. Spieler nutzen sie für Minenfelder an den Flanken. Aber warum nicht als <strong>Raiding-Einheit</strong>?</p>
+        <p>Du kannst oft die feindliche Basis früh mit Rovern und Grunts erreichen. Warum nicht mit einer Einheit, die fast so schnell wie ein Grunt ist und dazu noch Stealth hat? Du musst nicht einmal die Basis direkt angreifen — du musst nur <strong>Minen platzieren</strong>.</p>
+        <p>Beim Raiden geht es darum, dass das Zerstören von auch nur ein paar Mexes mehr wirtschaftlichen Schaden anrichtet als deine Einheit kostet. Mit Minelayern kannst du auf Mexes und Konstrukteure abzielen, <em>bevor</em> sie gebaut sind — das kann sehr effektiv sein.</p>
+        <p>Schicke statt 5 Rascals einfach nur 3 und einen Trapper mit. Der Trapper kann einen Beholder dort bauen, wo du die feindliche Frontline erwartest — und dort gleich ein paar schwere Minen mit "Hold Fire" platzieren.</p>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:16px;">
+        <div class="info-card" style="border-color:rgba(255,107,26,0.15);">
+          <div class="info-card-header" style="color:var(--accent-orange)">Minelayer (Trapper) Stats</div>
+          <div class="stat-row"><span class="stat-row-label">Kosten</span><span class="stat-row-val val-green">~60 Metal</span></div>
+          <div class="stat-row"><span class="stat-row-label">Stealth</span><span class="stat-row-val val-green">✓ Ja</span></div>
+          <div class="stat-row"><span class="stat-row-label">Geschwindigkeit</span><span class="stat-row-val val-cyan">~wie Grunt</span></div>
+          <div class="stat-row"><span class="stat-row-label">Kann bauen</span><span class="stat-row-val val-cyan">Minen + Beholder</span></div>
+          <div class="stat-row"><span class="stat-row-label">Jammer Radius</span><span class="stat-row-val val-orange">Groß genug für Formationen</span></div>
+        </div>
+        <div class="tip-box orange">
+          <div class="tip-label">Hold Fire Mines als Kamera</div>
+          Schwere Minen mit "Hold Fire" — werden nur enthüllt, wenn etwas direkt drüberfährt und dann darauf schießt. Wenn keine Einheiten draufstehen, wirken sie als Kamera. Self-Detonation wenn die feindliche Frontline aufgebaut ist: Zwei schwere Minen können praktisch alles T1 in einem großen Bereich töten.
+        </div>
+      </div>
+    </div>
+
+    <div class="content-grid" style="margin-bottom:20px;">
+      <div class="tip-box blue">
+        <div class="tip-label">💡 Formations-Trick mit Minelayer-Jammer</div>
+        Minelayer haben einen Jammer der groß genug ist, dass du andere Einheiten darin platzieren kannst und sie dann mit Ctrl+Rechtsklick in Formation bewegen. Zum Beispiel: Commander getarnt + gejammt bewegen — sehr nützlich!
+      </div>
+      <div class="tip-box cyan">
+        <div class="tip-label">Wenn Feind den Trapper sieht</div>
+        Wenn der Feind deinen Trapper entdeckt, tötet er ihn — und wenn er klug ist, baut er seinen eigenen zum Minesweepen. Wenn er ihn nicht sieht, kannst du ihn einfach zurückholen und reclaimen. Der potenzielle Wert überwiegt das Risiko bei weitem.
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────────────────────── OTHER UNITS ───────────────────────────── -->
+  <section id="other-units" class="article-section theme-gold reveal">
+    <div class="section-header">
+      <div class="section-icon">🔍</div>
+      <div class="section-meta">
+        <div class="section-tag">Allgemein // Selten genutzte Units</div>
+        <div class="section-title">Weitere unterschätzte Einheiten &amp; Ideen</div>
+      </div>
+      <div class="section-glow-line"></div>
+    </div>
+
+    <div class="content-grid" style="margin-bottom:20px;">
+      <div style="display:flex;flex-direction:column;gap:16px;">
+        <div class="info-card" style="border-color:rgba(255,184,0,0.15);">
+          <div class="info-card-header" style="color:var(--accent-gold)">Einheiten die mehr Erkundung verdienen</div>
+          <ul class="bullet-list gold">
+            <li><strong>EMP Missiles (Paralyzer):</strong> Anti-Nuke und Plasma-Shield deaktivieren — halte Positionen für den Defender-Vorteil und baue einen Paralyzer um Nukes zu ermöglichen</li>
+            <li><strong>Bedbug (Tumbleweed):</strong> In Angriffs-Kompositionen einsetzen — 5 Grunts + 3 Bedbugs kann sehr stark sein. Mit Fiends: Linie senden, alle gemeinsam Self-D, kein Micro nötig</li>
+            <li><strong>Gunslinger:</strong> Gegen Spam nutzen, bei Erfahrung hinter die feindliche Frontline transportieren oder als frühe T2-Einheit rushen</li>
+            <li><strong>Gremlin:</strong> Als erstes T2 rushen um Commander zu jagen solange sie noch nahe ihrer Defenses sind</li>
+            <li><strong>Amphibische Units auf Isthmus:</strong> Nicht nur für Backline-Angriffe nach Sea Clearance — auch für Flankierung der Frontline-Spieler</li>
+          </ul>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:16px;">
+        <div class="info-card" style="border-color:rgba(255,184,0,0.15);">
+          <div class="info-card-header" style="color:var(--accent-gold)">Scout Plane — mehr als nur Scouten</div>
+          <ul class="bullet-list gold">
+            <li><strong>Frontline Radar + LOS:</strong> Einheiten unter Jammern aufdecken, Rocket Bots effizienter gegen LLTs machen</li>
+            <li><strong>Patrol-Route Trick:</strong> Stumpfwinkliges Dreieck als Patrol-Route → vermeidet präzise das AA-Radius-Driften</li>
+            <li><strong>Verschenke den Scout:</strong> Schenk ihn deinem Frontline-Spieler — er warnt vor neuer AA oder herannahenden Jägern</li>
+          </ul>
+        </div>
+        <div class="info-card" style="border-color:rgba(255,184,0,0.15);">
+          <div class="info-card-header" style="color:var(--accent-gold)">Bedbug Transport-Combo</div>
+          <div class="tip-box gold" style="border:none;padding:0;">
+            <div class="tip-label">💡 Zukünftige OP-Kombo</div>
+            Bedbug auf "Hold Fire", in Transport laden, abladen und Self-D. Das Widget das Befehle beim Transport beibehält funktioniert noch nicht mit queued Self-D — aber wenn das gefixt wird, kannst du Self-D nach einem Move-Befehl einreihen und den Bedbug auf kurze Distanz zum Ziel transportieren. Wird extrem stark sein.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="quote-block">
+      <p class="quote-text">Fast jede selten genutzte Einheit kann in den richtigen Umständen wertvoll sein. Das Problem: Die meisten Spieler nutzen sie so selten, dass sie sie nicht einmal als Option in Betracht ziehen — was sie noch seltener macht und sie aus Casts und Guides verschwinden lässt.</p>
+    </div>
+  </section>
+
+  <!-- ───────────────────────────── COMMANDS & RALLY ───────────────────────────── -->
+  <section id="commands" class="article-section theme-blue reveal">
+    <div class="section-header">
+      <div class="section-icon">⌨️</div>
+      <div class="section-meta">
+        <div class="section-tag">Spielmechanik // Commands & Positioning</div>
+        <div class="section-title">Selten genutzte Commands &amp; Rally-Punkte</div>
+      </div>
+      <div class="section-glow-line"></div>
+    </div>
+
+    <div class="full-card" style="border-color:rgba(26,140,255,0.15);">
+      <p>Da der Autor das Spiel selbst erkundet hat, nutzte er schon in seinen ersten KI-Spielen Commands, die er seitdem bei anderen Spielern nie gesehen hat. Möglicherweise nicht wegen mangelnder Nützlichkeit — sondern weil Spieler das Spiel meist voneinander lernen und bestehende Guides gemacht wurden, bevor diese Features hinzugefügt wurden.</p>
+    </div>
+
+    <div class="content-grid" style="margin-bottom:20px;">
+      <div style="display:flex;flex-direction:column;gap:16px;">
+        <div class="info-card" style="border-color:rgba(26,140,255,0.15);">
+          <div class="info-card-header" style="color:var(--accent-blue)">Fight Rally Points statt Move Rally</div>
+          <ul class="bullet-list blue">
+            <li><strong>Setze Fight-Rally-Punkte auf Spam-Labs</strong> statt immer nur Move-Rally — Einheiten kämpfen sich zur Rally-Position und stoppen Raids nebenbei</li>
+            <li><strong>Fight + Roam auf Spam-Labs:</strong> Einheiten wandern und decken den feindlichen Spam-Pfad ab — gruppenweise viel effektiver</li>
+            <li><strong>Anti-Spam-Lab:</strong> Fight-Rally nahe feindlichem Spam + "Roam" oder "Maneuver" auf dem Lab — Einheiten sammeln sich und drängen Spam langsam zurück, bis sie sterben, dann sammeln sie sich wieder</li>
+            <li><strong>Move Rally ist objektiv die schlechteste Option</strong> — aber buchstäblich jeder nutzt es. Nur sinnvoll für konsistentes LOS</li>
+          </ul>
+        </div>
+        <div class="tip-box blue">
+          <div class="tip-label">Sumo Anti-Spam</div>
+          Ein Sumo mit Roam kann den Spam eines ganzen Labs kontern. Es bewegt sich langsam auf die Feinde zu und zerstört dabei den Spam — stirbt irgendwann, aber der Feind gibt während dieser Zeit ein Vielfaches des Sumo-Preises für ineffektiven Spam aus.
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:16px;">
+        <div class="info-card" style="border-color:rgba(26,140,255,0.15);">
+          <div class="info-card-header" style="color:var(--accent-blue)">Positioning Options</div>
+          <div class="stat-row"><span class="stat-row-label">Hold Position (Standard)</span><span class="stat-row-val val-orange">Bleibt stehen, keine Verfolgung</span></div>
+          <div class="stat-row"><span class="stat-row-label">Roam</span><span class="stat-row-val val-green">Verfolgt Ziele in großem Radius</span></div>
+          <div class="stat-row"><span class="stat-row-label">Maneuver</span><span class="stat-row-val val-cyan">Verfolgt, zieht sich taktisch zurück</span></div>
+          <div class="stat-row"><span class="stat-row-label">Fight Command + Alt</span><span class="stat-row-val val-cyan">Res Bots: Repair + Resurrect alles</span></div>
+          <div class="stat-row"><span class="stat-row-label">Spam Labs</span><span class="stat-row-val val-green">Alle auf Roam stellen!</span></div>
+        </div>
+        <div class="info-card" style="border-color:rgba(26,140,255,0.15);">
+          <div class="info-card-header" style="color:var(--accent-blue)">Nützliche Sonderbefehle</div>
+          <ul class="bullet-list blue">
+            <li><strong>Reclaim (E) + Circle + CTRL:</strong> Reclaimed nur Metal, nicht Energie</li>
+            <li><strong>Alt + Repair:</strong> Persistenter Repair-Befehl (fast wie Wiederholen)</li>
+            <li><strong>Alt + Fight/Patrol (Res Bots):</strong> Repariert UND resurrekt alles im Bereich + reclaimed nicht-resurrektbares</li>
+            <li><strong>Alt + Unit Reclaim:</strong> Reclaimed nur diesen spezifischen Einheitentyp</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="content-grid" style="margin-bottom:20px;">
+      <div style="display:flex;flex-direction:column;gap:16px;">
+        <div class="info-card" style="border-color:rgba(26,140,255,0.15);">
+          <div class="info-card-header" style="color:var(--accent-blue)">Gather &amp; Wait — Unterschätzter Befehl</div>
+          <p style="font-size:14px;color:var(--text-secondary);margin-bottom:12px;">Mehrere Einheiten erhalten Befehle, beginnen aber mit dem nächsten erst wenn <em>alle</em> den markierten Befehl abgeschlossen haben.</p>
+          <div class="steps">
+            <div class="step">
+              <div class="step-num blue">1</div>
+              <div class="step-content"><strong>Move-Befehl</strong> in Linie ausgeben (z.B. vor LLTs)</div>
+            </div>
+            <div class="step">
+              <div class="step-num blue">2</div>
+              <div class="step-content"><strong>Gather &amp; Wait</strong> drücken (Standard: M-Taste)</div>
+            </div>
+            <div class="step">
+              <div class="step-num blue">3</div>
+              <div class="step-content"><strong>Fight-Befehl</strong> ausgeben — dann Economy bauen</div>
+            </div>
+            <div class="step">
+              <div class="step-num blue">4</div>
+              <div class="step-content">Beim "Units damaged"-Alert: Kamera springt hin — Einheiten stehen bereits in Formation und kämpfen</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:16px;">
+        <div class="info-card" style="border-color:rgba(26,140,255,0.15);">
+          <div class="info-card-header" style="color:var(--accent-blue)">Queued Wait (Shift+W)</div>
+          <ul class="bullet-list blue">
+            <li>Einheiten warten am nächsten Befehl bis du sie "enwartest" (W-Taste)</li>
+            <li><strong>Funktioniert auch auf Labs:</strong> Rally → Queued Wait → zweite Rally — Einheiten sammeln sich und ziehen gemeinsam weiter wenn du es erlaubst</li>
+            <li><strong>Ctrl+W:</strong> Wählt alle wartenden Einheiten aus — praktisch für Ticks auf Repeat</li>
+            <li><strong>Roam + Wait = Hold Position:</strong> Normales Halten, aber sofortiger Angriff auf Feinde die näherkommen</li>
+            <li><strong>Auch auf Bau-Befehle:</strong> Con baut Afus → wartet → baut weitere Afuses</li>
+          </ul>
+        </div>
+        <div class="info-card" style="border-color:rgba(26,140,255,0.15);">
+          <div class="info-card-header" style="color:var(--accent-blue)">Formation Commands</div>
+          <ul class="bullet-list blue">
+            <li><strong>Alt + Move:</strong> Einheiten in Formation bringen</li>
+            <li><strong>Ctrl + Move:</strong> In Formation bewegen (Toggle) — alle bewegen sich mit gleicher Geschwindigkeit</li>
+            <li><strong>Rechtsklick (ohne Linie):</strong> Toggle wieder ausschalten</li>
+            <li><strong>Weißes Kreuz-Kreis:</strong> Zentrum der Formation — Befehle relativ dazu ausgeben</li>
+            <li>Funktioniert auch mit Patrol-Routen und Befehlswarteschlangen</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────────────────────── LINE OF SIGHT ───────────────────────────── -->
+  <section id="los" class="article-section theme-cyan reveal">
+    <div class="section-header">
+      <div class="section-icon">👁</div>
+      <div class="section-meta">
+        <div class="section-tag">Spielmechanik // Bekannt aber untergenutzt</div>
+        <div class="section-title">Line of Sight — Bekannt aber ignoriert</div>
+      </div>
+      <div class="section-glow-line"></div>
+    </div>
+
+    <div class="full-card" style="border-color:rgba(0,212,255,0.15);">
+      <p>Wenn du kein Radar und keine 2–3 Pinpointers hast, ist die Sichtlinie (LoS) sehr wichtig. Spieler wissen das — aber basierend auf gesehenen Casts scheinen selbst die besten Spieler sich nicht allzu viel darum zu kümmern.</p>
+      <p>Der Grund: Es ist tatsächlich schwer, immer so viel LoS wie die Einheitenreichweite zu haben. Aber mit selten genutzten Features wie dem <strong>"Move in Formation"</strong>-Befehl oder den richtigen Hotkeys kann es überraschend einfach sein.</p>
+    </div>
+
+    <div class="content-grid" style="margin-bottom:20px;">
+      <div style="display:flex;flex-direction:column;gap:16px;">
+        <div class="info-card" style="border-color:rgba(0,212,255,0.15);">
+          <div class="info-card-header" style="color:var(--accent-cyan)">LoS-Lösungen für Rocket Bots vs LLTs</div>
+          <div class="steps">
+            <div class="step">
+              <div class="step-num" style="color:var(--accent-cyan);border-color:rgba(0,212,255,0.4);">A</div>
+              <div class="step-content"><strong>Radar hinter Rocket Bots bauen:</strong> 60 Metal Radar gibt 335 mehr LoS als Aggravator. Wenn 10 Rocket Bots dadurch ein paar Treffer mehr landen = Radar hat sich bereits amortisiert.</div>
+            </div>
+            <div class="step">
+              <div class="step-num" style="color:var(--accent-cyan);border-color:rgba(0,212,255,0.4);">B</div>
+              <div class="step-content"><strong>Grunt als Spotter:</strong> 1 Grunt in der Rocket-Bot-Linie. Rocket Bots auf Maneuver/Roam, Grunt auf Hold Position. Der Grunt spottet, Rocket Bots schießen auf gespottete Ziele — nur einen Grunt micro-managen nötig.</div>
+            </div>
+            <div class="step">
+              <div class="step-num" style="color:var(--accent-cyan);border-color:rgba(0,212,255,0.4);">C</div>
+              <div class="step-content"><strong>Move in Formation:</strong> Schnellere Units (Grunts) sterben nicht mehr, weil sie nicht vorrausrasen — alle bewegen sich mit gleicher Geschwindigkeit.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:16px;">
+        <div class="info-card" style="border-color:rgba(0,212,255,0.15);">
+          <div class="info-card-header" style="color:var(--accent-cyan)">Einheiten mit kritischer Range/LoS-Differenz</div>
+          <table class="compare-table">
+            <tr><th>Einheit</th><th>Range</th><th>LoS</th><th>Differenz</th></tr>
+            <tr><td class="td-label">Aggravator</td><td>475</td><td>345</td><td style="color:var(--accent-orange)">−130</td></tr>
+            <tr><td class="td-label">Karganeth</td><td>Hoch</td><td>Niedrig</td><td style="color:var(--accent-orange)">Groß</td></tr>
+            <tr><td class="td-label">Demon</td><td>700</td><td>500</td><td style="color:var(--accent-orange)">−200</td></tr>
+            <tr><td class="td-label">Pit Bull</td><td>730</td><td>598</td><td style="color:var(--accent-orange)">−132</td></tr>
+            <tr><td class="td-label">Fatboy / Titan</td><td>Hoch</td><td>Niedrig</td><td style="color:var(--accent-orange)">Groß</td></tr>
+            <tr><td class="td-label">Einfaches Radar</td><td>—</td><td style="color:var(--accent-green)">+335 LoS</td><td style="color:var(--accent-green)">60 Metal!</td></tr>
+          </table>
+        </div>
+        <div class="tip-box cyan">
+          <div class="tip-label">Demon + Spam Lab = automatischer LoS</div>
+          Spam Lab auf Grunts, Rally auf "Roam" mit Guard-Ziel: Demon. Die Grunts rennen zum Demon und greifen alles Nahegelegene an — sie geben dem Demon LoS und Flankierungsschaden. Wenn der Demon stirbt, gehen die Grunts trotzdem zum richtigen Ort dank der Guard-Rally.
+        </div>
+      </div>
+    </div>
+
+    <div class="content-grid" style="margin-bottom:20px;">
+      <div class="tip-box blue">
+        <div class="tip-label">Hotkey: Einzelne Einheit aus Gruppe holen</div>
+        Hotkey: <span class="tag blue">AllMap+_InPrevSel+_ClearSelection_SelectClosestToCursor+</span> — Sehr nützlich für alle Arten von Mikro. Beispiel: Grunts in Gruppe 4, Rocket Bots in Gruppe 5 → Drücke 4 → Hotkey → Shift+5 → Move-Linie zeichnen. Ein Grunt als Spotter in der Rocket-Bot-Linie ohne Umstände.
+      </div>
+      <div class="tip-box cyan">
+        <div class="tip-label">Das LoS-Paradox</div>
+        Offensichtlich weiß jeder, wie nützlich LoS ist — niemand schickt Sheldons ohne Radar-Bots in den Kampf. Aber die meisten Spieler finden es nur wichtig, wenn der Range/LoS-Unterschied riesig ist, wie bei Sheldons. Bei den meisten anderen Einheiten mit signifikantem Unterschied wird es ignoriert — obwohl ein 60-Metal-Radar oft den entscheidenden Unterschied macht.
+      </div>
+    </div>
+
+    <div class="quote-block">
+      <p class="quote-text">Wenn ein 60-Metal-Radar meine 10 Rocket Bots erlaubt, nur ein paar Treffer mehr zu landen, hat es bereits mehr Schaden verursacht als es kostet. Ein Rocket Bot kostet das Doppelte eines Radars — warum riskiere ich ihn, wenn ich stattdessen einen Radar bauen könnte?</p>
+    </div>
+  </section>
+
+  <!-- ─────────────────── SPIELMECHANIKEN ─────────────────── -->
+  <section id="mechanics" class="article-section theme-cyan reveal">
+    <div class="section-header">
+      <div class="section-icon">⚙️</div>
+      <div class="section-meta">
+        <div class="section-tag">Spielmechanik // Weiteres</div>
+        <div class="section-title">Spielmechaniken — Targeting, Explosionen, Minen &amp; Wände</div>
+      </div>
+      <div class="section-glow-line"></div>
+    </div>
+
+    <!-- Targeting Priority -->
+    <div class="content-grid" style="margin-bottom:20px;">
+      <div style="display:flex;flex-direction:column;gap:16px;">
+        <div class="info-card" style="border-color:rgba(0,212,255,0.15);">
+          <div class="info-card-header" style="color:var(--accent-cyan)">Targeting Priority</div>
+          <p style="font-size:14px;color:var(--text-secondary);line-height:1.65;margin-bottom:12px;">Mit dem Target-Circle (Standard: S oder Y) greifen Einheiten Ziele in dieser Reihenfolge an — konzentriertes Feuer tötet schneller, weniger Einheiten können zurückschießen.</p>
+          <ul class="bullet-list cyan">
+            <li><strong>Immer mit Clear Target kombinieren!</strong> Ohne Ziel löschen macht Targeting kurz danach genauso ineffektiv</li>
+            <li>Mit Targeting ignorieren Einheiten ALLE anderen Bedrohungen — auch eine Mine die gerade darunter gelegt wird, einen Spy Bot, oder einen Skuttle</li>
+            <li>Stop-Befehl löscht ebenfalls Targets</li>
+          </ul>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:16px;">
+        <div class="info-card" style="border-color:rgba(0,212,255,0.15);">
+          <div class="info-card-header" style="color:var(--accent-cyan)">Command Repeat</div>
+          <ul class="bullet-list cyan">
+            <li><strong>Grunts auf Repeat</strong> vor feindlicher Artillerie laufen lassen → Schüsse verschwenden ohne viel Schaden zu nehmen</li>
+            <li><strong>Repair+Move auf Repeat:</strong> Einheiten reparieren, und wenn nichts zu reparieren ist, bewegen sie sich in Sicherheit</li>
+            <li><strong>Decoy auf Repeat:</strong> Mine unter Einheit/Gebäude legen → explodiert sofort → nächste Mine sofort → effektiv kontinuierlicher Minenschaden</li>
+            <li><strong>Solar Panel Repeat:</strong> Kann Janus-Raketen stoppen (Commander beginnt zu bauen um Rakete zu blocken — mit Repeat kann das mehrere Raketen stoppen)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Explosionen -->
+    <div class="content-grid wide-left" style="margin-bottom:20px;">
+      <div style="display:flex;flex-direction:column;gap:16px;">
+        <div class="info-card" style="border-color:rgba(0,212,255,0.15);">
+          <div class="info-card-header" style="color:var(--accent-cyan)">Explosions-Radien (Space+X zum Prüfen)</div>
+          <table class="compare-table">
+            <tr><th>Gebäude/Einheit</th><th>Überraschung</th></tr>
+            <tr><td class="td-label">LLTs</td><td style="color:var(--accent-orange)">Riesiger Self-D Radius</td></tr>
+            <tr><td class="td-label">Energy Storage</td><td style="color:var(--accent-orange)">Sehr großer Explosionsradius</td></tr>
+            <tr><td class="td-label">Advanced Solar / E Converter</td><td style="color:var(--accent-orange)">Großer Kettenexplosionsradius</td></tr>
+            <tr><td class="td-label">Fiends / Skuttles / Minen</td><td style="color:var(--accent-orange)">Überraschend groß</td></tr>
+            <tr><td class="td-label">Con Turret</td><td style="color:var(--accent-green)">Self-D kleiner als normale Explosion → sicher self-D wenn angegriffen</td></tr>
+            <tr><td class="td-label">Adv. Energy Converter</td><td style="color:var(--accent-red)">Nur 2 Bau-Quadrate Schadensradius! Baue mit 2 freien Feldern Abstand</td></tr>
+          </table>
+        </div>
+        <div class="tip-box orange">
+          <div class="tip-label">⚠ Cortex Afus vs Armada Nuke</div>
+          Cortex Afus hat <strong>9.400 HP</strong> — Armada Nuke macht nur 9.500 Schaden bei direktem Treffer. Baue Cortex Afuses weit weg von explodierenden Dingen: Der Feind braucht einen <em>direkten Treffer</em>, ein halbes Feld daneben und der Afus überlebt. Mindestens 9 Bau-Quadrate zwischen Afus-Gruppen lassen!
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:16px;">
+        <div class="info-card" style="border-color:rgba(0,212,255,0.15);">
+          <div class="info-card-header" style="color:var(--accent-cyan)">Richtiges Converter-Layout</div>
+          <div class="steps">
+            <div class="step">
+              <div class="step-num" style="color:var(--accent-orange);border-color:rgba(255,107,26,0.4);">✗</div>
+              <div class="step-content"><strong>Falsch:</strong> Afuses → 4 Linien Con Turrets → 3 Linien Adv. Energy Converters direkt dahinter</div>
+            </div>
+            <div class="step">
+              <div class="step-num" style="color:var(--accent-green);border-color:rgba(0,200,120,0.4);">✓</div>
+              <div class="step-content"><strong>Richtig:</strong> Afuses → 3 Linien Con Turrets → <strong>2 leere Felder</strong> → 3 Linien Converters</div>
+            </div>
+          </div>
+          <div class="tip-box cyan" style="margin-top:12px;border:none;padding:8px 0 0 0;">
+            <div class="tip-label">Ergebnis</div>
+            Du verlierst bei einem Angriff nur die Converters — Con Turrets und Afuses überleben die Kettenexplosion.
+          </div>
+        </div>
+        <div class="info-card" style="border-color:rgba(0,212,255,0.15);">
+          <div class="info-card-header" style="color:var(--accent-cyan)">Pinpointers</div>
+          <ul class="bullet-list cyan">
+            <li>Stoppen viele hocheffektive Strategien auf einmal (Skuttles, getarnte Decoys, Commandos)</li>
+            <li>Erhöhen effektiv den gesamten Teamschaden auch wenn du den Effekt nicht direkt siehst</li>
+            <li><strong>2 Pinpointers</strong> reichen für die meisten Einheiten — für kleine wie Ticks werden 3 benötigt</li>
+            <li>Lerne ihre Wirkung: Nutze einen getarnten Decoy Commander zum Kapern — ohne Pinpointers verfehlen fast alle Schüsse ihn</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Wände -->
+    <div class="content-grid" style="margin-bottom:20px;">
+      <div style="display:flex;flex-direction:column;gap:16px;">
+        <div class="info-card" style="border-color:rgba(0,212,255,0.15);">
+          <div class="info-card-header" style="color:var(--accent-cyan)">Wände — Massiv unterschätzt</div>
+          <ul class="bullet-list cyan">
+            <li><strong>8v8 Rocket Bot Duell hinter Wänden:</strong> Die beschützte Gruppe verliert nur 2–3 Bots statt viele</li>
+            <li><strong>Energy Storage als Falle:</strong> Weit weg von deiner Basis aufstellen, mit Wänden umgeben — frühe Raiding-Units können es nicht töten aber versuchen es. Self-D → alle Raider sterben. Stoppt buchstäblich 50 Grunts.</li>
+            <li><strong>Fahrzeug-Formation stören:</strong> Wenige Wände zwischen Basis und Frontline → Feind greift in mehreren kleinen Gruppen an statt einer großen</li>
+            <li><strong>Pulsar schützen:</strong> T2 Wände um Pulsar = ~doppelte effektive HP für nur 10% des Preises. Pflicht!</li>
+            <li><strong>Dragon's Maw / T2 Exploiter:</strong> Mit Wänden gegen Direktfeuer schützen</li>
+            <li><strong>Tipp:</strong> Eine Lücke zwischen Wänden ist erlaubt — hält Einheiten trotzdem auf</li>
+          </ul>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:16px;">
+        <div class="info-card" style="border-color:rgba(0,212,255,0.15);">
+          <div class="info-card-header" style="color:var(--accent-cyan)">Minen — Richtig platzieren</div>
+          <p style="font-size:14px;color:var(--text-secondary);line-height:1.65;margin-bottom:12px;">Gitter- oder lange Linien sind falsch. Ein Spieler der auf eine Mine tritt kann einfach blind in einer Linie schießen und alle anderen Minen zerstören.</p>
+          <ul class="bullet-list cyan">
+            <li><strong>Kurze, dichte Linien</strong> in zufälligen Richtungen (kein Alt beim Platzieren, nur Shift)</li>
+            <li><strong>Maximal 4 Minen pro Gruppe</strong> — nächste Gruppe 2–10 Felder entfernt, zufällig</li>
+            <li>Kurze dichte Linie explodiert als Gruppe → tötet tatsächlich einige Marauders</li>
+            <li><strong>Schwer zu countern:</strong> Juno zerstört nur ein paar Gruppen; eigene Einheiten leicht vermeidbar</li>
+            <li>Gleiche Anzahl Minen schützt <em>viele</em> kleine Bereiche statt wenige große</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─────────────────── ECONOMY ─────────────────── -->
+  <section id="economy" class="article-section theme-orange reveal">
+    <div class="section-header">
+      <div class="section-icon">💰</div>
+      <div class="section-meta">
+        <div class="section-tag">Economy // Build Orders &amp; Meta</div>
+        <div class="section-title">Economy, Build Orders &amp; die echte T2-Rechnung</div>
+      </div>
+      <div class="section-glow-line"></div>
+    </div>
+
+    <div class="full-card" style="border-color:rgba(255,107,26,0.15);">
+      <p>Die aktuelle Meta auf Maps wie Isthmus: Jeder baut kontinuierlich Energie mit 1–5 Konstrukteuren und viele Converter für mehr Metal-Einkommen. Der Eco-Spieler macht dasselbe, nur mehr davon. Nach dem T2-Lab bezahlen die anderen Spieler 500 Metal für einen T2-Konstrukteur.</p>
+      <p><strong>Das ist objektiv schlecht</strong> — eine mutige Aussage, aber sie ist größtenteils wahr, auch wenn leicht übertrieben.</p>
+    </div>
+
+    <div class="content-grid" style="margin-bottom:20px;">
+      <div style="display:flex;flex-direction:column;gap:16px;">
+        <div class="info-card" style="border-color:rgba(255,107,26,0.15);">
+          <div class="info-card-header" style="color:var(--accent-orange)">Was ein T2 Constructor wirklich kostet</div>
+          <div class="stat-row"><span class="stat-row-label">5 Mexes</span><span class="stat-row-val val-cyan">250M + 2500E</span></div>
+          <div class="stat-row"><span class="stat-row-label">T1 Bot Lab (reclaimed)</span><span class="stat-row-val val-cyan">0M + 1200E</span></div>
+          <div class="stat-row"><span class="stat-row-label">T1 Constructor</span><span class="stat-row-val val-cyan">110M + 1600E</span></div>
+          <div class="stat-row"><span class="stat-row-label">T2 Bot Lab</span><span class="stat-row-val val-orange">2900M + 15000E</span></div>
+          <div class="stat-row"><span class="stat-row-label">T2 Constructor</span><span class="stat-row-val val-orange">430M + 6900E</span></div>
+          <div class="stat-row" style="border-top:1px solid rgba(255,107,26,0.2);padding-top:10px;">
+            <span class="stat-row-label" style="color:var(--text-primary)">GESAMT</span>
+            <span class="stat-row-val val-red">3690M + 27200E</span>
+          </div>
+          <div class="stat-row">
+            <span class="stat-row-label">Theoretisches Best-Timing</span>
+            <span class="stat-row-val val-green">~4:44 ohne Payment!</span>
+          </div>
+        </div>
+        <div class="tip-box orange">
+          <div class="tip-label">Die wichtigste Erkenntnis</div>
+          Der Eco-Spieler braucht vor allem <strong>Energie, nicht Metal</strong>. Wenn andere Spieler Energie (z.B. 4 Wind Turbines) statt 500 Metal zahlen, kann der Eco-Spieler den ersten T2 Con bei ca. 3–4 Minuten haben — mit Commander, ohne Sacrifice.
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:16px;">
+        <div class="info-card" style="border-color:rgba(255,107,26,0.15);">
+          <div class="info-card-header" style="color:var(--accent-orange)">Converter Economy — Die echte Rechnung</div>
+          <p style="font-size:13px;color:var(--text-secondary);margin-bottom:12px;">Bei Windstärke 10 dauert es <strong>~294 Sekunden</strong> bis ein Converter seine Energie-Infrastruktur amortisiert hat. Bei Windstärke 14 immer noch ~215 Sekunden.</p>
+          <ul class="bullet-list orange">
+            <li>Jeder arbeitende Converter + nötige Infrastruktur ist <strong>~5–6 Minuten lang</strong> verschwendete Ressourcen</li>
+            <li>Baue keine Converter nach Minute 10, selbst wenn du erst bei Minute 15 zu T2 wechselst</li>
+            <li>Zu viel Energie? <strong>Teile sie mit dem Team</strong> statt Converter zu bauen — das ist für alle besser</li>
+            <li>Ausnahme: Solar Collectors reclaimen → "kostenloser" Converter + zurückgezahltes Metal</li>
+          </ul>
+        </div>
+        <div class="quote-block" style="border-color:rgba(255,107,26,0.3);background:rgba(255,107,26,0.03);">
+          <p class="quote-text" style="color:rgba(255,190,140,0.85);">Wenn ich dir anbiete: Zahle mir 350M und 5.000E — ich gebe dir in 11 Minuten einen Hound und danach alle 6 Minuten einen weiteren. Würdest du zahlen? Wenn du einen Converter baust, tust du genau das.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="content-grid" style="margin-bottom:20px;">
+      <div style="display:flex;flex-direction:column;gap:16px;">
+        <div class="info-card" style="border-color:rgba(255,107,26,0.15);">
+          <div class="info-card-header" style="color:var(--accent-orange)">Solar Collector — Das unterschätzte Powerhouse</div>
+          <p style="font-size:13px;color:var(--text-secondary);margin-bottom:12px;">Spieler werden dafür geflamed — dabei ist er oft das effizienteste Energie-Gebäude.</p>
+          <ul class="bullet-list orange">
+            <li><strong>Amortisiert sich in 0 Sekunden</strong> (kein Energie-Vorlauf nötig)</li>
+            <li>3,5 Solar Collectors zahlen einen Converter in 18 Sekunden</li>
+            <li>Wenn du die Solars nach 60 Sek. reclaimen: +41M <em>und</em> ein gratis Converter</li>
+            <li>Nach 4 Minuten reclaimen: +221M und gratis Converter</li>
+            <li><strong>Solar = temporärer Metal-Speicher</strong> der Build Power in Energie oder Zeit+Energie in Metal umwandelt</li>
+            <li>Beim E-Stalling helfen 4 Solar Collectors sofort (+40E bei 20s), während Wind Turbines das Stalling noch <em>verschlimmern</em></li>
+          </ul>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:16px;">
+        <div class="info-card" style="border-color:rgba(255,107,26,0.15);">
+          <div class="info-card-header" style="color:var(--accent-orange)">Energy Storage — Massiv untergenutzt</div>
+          <ul class="bullet-list orange">
+            <li>Ein Storage kann die Energie-Anforderungen eines T2-Cons speichern → Energie-Infrastruktur kurz vor T2-Lab reclaimen, Timing nur 11 Sekunden schlechter</li>
+            <li>Erlaubt 100 E/s statt 300 E/s zu bauen wenn du den Überschuss speicherst → massive Ressourcenersparnis</li>
+            <li>Im Teamspiel: Wenn alle überlaufen wenn sie nicht brauchen → Team gibt <em>kollektiv</em> weniger für Infrastruktur aus (Tausende Metal in 8v8)</li>
+            <li>Converters nullen oft das Einkommen von einem Dutzend Wind Turbines. Storage erlaubt es diese gar nicht erst zu bauen.</li>
+          </ul>
+        </div>
+        <div class="info-card" style="border-color:rgba(255,107,26,0.15);">
+          <div class="info-card-header" style="color:var(--accent-orange)">Commander Sacrifice — Wirklich sinnvoll?</div>
+          <div class="stat-row"><span class="stat-row-label">Commander Wrack</span><span class="stat-row-val val-orange">1250M</span></div>
+          <div class="stat-row"><span class="stat-row-label">Ersatz: 2 Converter (14 Windräder)</span><span class="stat-row-val val-red">520M + 10275E</span></div>
+          <div class="stat-row"><span class="stat-row-label">Ersatz: Con Turret + Constructor</span><span class="stat-row-val val-red">330M</span></div>
+          <div class="stat-row"><span class="stat-row-label">Ersatz: +25E/s</span><span class="stat-row-val val-red">111M</span></div>
+          <div class="stat-row" style="border-top:1px solid rgba(255,107,26,0.2);padding-top:10px;">
+            <span class="stat-row-label" style="color:var(--text-primary)">Echter Gewinn</span>
+            <span class="stat-row-val val-red">~67–200M</span>
+          </div>
+          <div class="tip-box orange" style="margin-top:12px;border:none;padding:8px 0 0 0;">
+            <div class="tip-label">Alternative</div>
+            14 Windräder + Constructor + Con Turret reclaimen = 961M zurück. Besser als der Commander-Sacrifice und du behältst Commander, D-Gun und Metal-Puffer.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Build Orders & Startpositionen -->
+    <div class="content-grid" style="margin-bottom:20px;">
+      <div style="display:flex;flex-direction:column;gap:16px;">
+        <div class="info-card" style="border-color:rgba(255,107,26,0.15);">
+          <div class="info-card-header" style="color:var(--accent-orange)">Build Orders — Nicht blind folgen</div>
+          <ul class="bullet-list orange">
+            <li>Gängige Build Orders opfern Stabilität und Langzeiterträge für moderaten Kurzzeit-Gewinn</li>
+            <li><strong>Stabilität schlägt Speed:</strong> Eine etwas langsamere Order die den Commander nicht braucht kann besser sein</li>
+            <li>Alternativen zum ersten T2-Con die oft besser sind: frühe Amphib-Units, Metal an Sea-Spieler, Geo-Energie teilen statt konvertieren, extra Windräder an Front</li>
+            <li><strong>Geo-Spot ist schlechtester Tech-Spot:</strong> Converter-Economy mit Geo ist trotzdem langsam. Geo-Energie direkt ans Team teilen oder dem Eco-Spieler geben ist schneller!</li>
+          </ul>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:16px;">
+        <div class="info-card" style="border-color:rgba(255,107,26,0.15);">
+          <div class="info-card-header" style="color:var(--accent-orange)">Startposition Glitters Eco (6 Mexes)</div>
+          <table class="compare-table">
+            <tr><th>Start</th><th>Metal @3min</th><th>Lab fertig</th><th>Vorteil</th></tr>
+            <tr><td class="td-label">1. Üblich (Mitte 3er)</td><td>1440M</td><td>1:06</td><td style="color:var(--text-dim)">Standard</td></tr>
+            <tr><td class="td-label">2. Distant + alle 6</td><td style="color:var(--accent-green)">1790M</td><td>2:06</td><td style="color:var(--accent-green)">+350M, kein früher Con</td></tr>
+            <tr><td class="td-label">3. 4 Mexes + Lab</td><td>1680M</td><td>1:24</td><td style="color:var(--accent-cyan)">Units 22s früher, +250M</td></tr>
+            <tr><td class="td-label">4. 3 nah + Lab + 3 distant mit Com</td><td>1620M</td><td>1:06</td><td style="color:var(--accent-cyan)">Units 40s früher, +190M</td></tr>
+          </table>
+          <div class="tip-box orange" style="margin-top:12px;border:none;padding:8px 0 0 0;">
+            <div class="tip-label">Problem</div>
+            Option 2 liefert 350M mehr aber wenn du das versuchst, wird wahrscheinlich ein Votekick gestartet.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ETA Timer -->
+    <div class="content-grid" style="margin-bottom:20px;">
+      <div class="info-card" style="border-color:rgba(255,107,26,0.15);">
+        <div class="info-card-header" style="color:var(--accent-orange)">ETA + M &amp; E Progress Timer — Unterschätzte Info</div>
+        <p style="font-size:14px;color:var(--text-secondary);margin-bottom:14px;">Im Einheiten/Gebäude-Infofenster gibt es eine weiße Zahl nach den Ressourcen: Das ist der Timer der angibt wie lang bis zum Fertigbau unter aktueller Einkommens- und Speicherlage.</p>
+        <div class="content-grid" style="margin-bottom:0;">
+          <div>
+            <ul class="bullet-list orange">
+              <li><strong>ETA 1:50, Metaltimer 0:20, Energietimer 2:20</strong> → Du wirst auf Energie stallen für 30 Sekunden — aber du hast genug Metal für Solar Panels jetzt</li>
+              <li>Ziel: Beide Timer dem ETA angleichen auf dem geringstem Betrag</li>
+              <li>Kann einen Afus 30 Sekunden früher fertigstellen → tausende Metal Unterschied</li>
+            </ul>
+          </div>
+          <div class="tip-box orange">
+            <div class="tip-label">Shift-Tipp</div>
+            Shift im Infofenster zeigt die Death- und Self-Destruct-Werte der Einheit/des Gebäudes.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- T2 vs T1 Converter -->
+    <div class="content-grid" style="margin-bottom:20px;">
+      <div style="display:flex;flex-direction:column;gap:16px;">
+        <div class="info-card" style="border-color:rgba(255,107,26,0.15);">
+          <div class="info-card-header" style="color:var(--accent-orange)">T2 Converter vs T1 Converter</div>
+          <p style="font-size:13px;color:var(--text-secondary);margin-bottom:12px;">Für 600 E/s Konversion: T1 kostet ~11.314E Infrastructure, T2 kostet ~42.554E. Aber beide produzieren nach ~200.000 E Konversion ungefähr gleich viel Metal (~2700M nach Amortisation).</p>
+          <div class="stat-row"><span class="stat-row-label">T1 besser unter</span><span class="stat-row-val val-cyan">200.000 E Konversion</span></div>
+          <div class="stat-row"><span class="stat-row-label">T2 besser über</span><span class="stat-row-val val-purple">200.000 E (~333 Sekunden)</span></div>
+          <div class="stat-row"><span class="stat-row-label">Was wirklich entscheidet</span><span class="stat-row-val val-orange">Deine verfügbare Build Power</span></div>
+          <div class="tip-box blue" style="margin-top:12px;border:none;padding:8px 0 0 0;">
+            <div class="tip-label">Faustregel</div>
+            T1 wenn du Platz hast und schnell Fusionsreaktoren bauen kannst. T2 wenn Build Power limitiert ist.
+          </div>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:16px;">
+        <div class="info-card" style="border-color:rgba(255,107,26,0.15);">
+          <div class="info-card-header" style="color:var(--accent-orange)">Fighters — Ignoriere sie manchmal</div>
+          <ul class="bullet-list orange">
+            <li>Fighter sollten nicht auf einer Patrol-Route sein — sie klumpen sich zusammen und AOE-AA vernichtet sie</li>
+            <li>Besser: <strong>Roam</strong> + Position definieren statt Patrol-Route vom Lab</li>
+            <li>Feindliche Fighter sehen? <strong>Nicht angreifen</strong> — sie können nichts außer deine Fighter töten. Scouts in verschiedene Richtungen schicken um Bomber zu suchen</li>
+            <li>Dein Team's AA erledigt die Fighter. Wenn du angreifst und verlierst gibt es keinen Schutz gegen die folgenden Bomber</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─────────────────── BUILD POWER & FUSION ─────────────────── -->
+  <section id="buildpower" class="article-section theme-gold reveal">
+    <div class="section-header">
+      <div class="section-icon">🔧</div>
+      <div class="section-meta">
+        <div class="section-tag">Economy // Build Power &amp; Advanced</div>
+        <div class="section-title">Build Power, Fusion &amp; Fortgeschrittene Mechaniken</div>
+      </div>
+      <div class="section-glow-line"></div>
+    </div>
+
+    <div class="content-grid" style="margin-bottom:20px;">
+      <div style="display:flex;flex-direction:column;gap:16px;">
+        <div class="info-card" style="border-color:rgba(255,184,0,0.15);">
+          <div class="info-card-header" style="color:var(--accent-gold)">Fusion vs Afus — Wann was?</div>
+          <p style="font-size:13px;color:var(--text-secondary);margin-bottom:12px;">Weniger effizient als Afus? Nur wenn du den Afus genauso schnell bauen könntest.</p>
+          <div class="stat-row"><span class="stat-row-label">Fusion break-even</span><span class="stat-row-val val-green">Wenn 58s früher fertig als Afus</span></div>
+          <div class="stat-row"><span class="stat-row-label">Break-even Build Power</span><span class="stat-row-val val-cyan">4.400 Build Power</span></div>
+          <div class="stat-row"><span class="stat-row-label">Unter 4.400 BP</span><span class="stat-row-val val-green">Fusion besser</span></div>
+          <div class="stat-row"><span class="stat-row-label">Über 4.400 BP</span><span class="stat-row-val val-orange">Afus effizienter (aber explodiert)</span></div>
+          <div class="stat-row"><span class="stat-row-label">200M/s in Economy investieren</span><span class="stat-row-val">17 Con Turrets für Fusion, 34 für Afus</span></div>
+          <div class="tip-box gold" style="margin-top:12px;border:none;padding:8px 0 0 0;">
+            <div class="tip-label">Empfehlung</div>
+            Zuerst eine (oder mehrere) Fusionen nahe der Basis, dann Twitchers nutzen um Afuses in sicherer Entfernung zu bauen — oder Afuses dort wo bereits Build Power von einem Lab existiert.
+          </div>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:16px;">
+        <div class="info-card" style="border-color:rgba(255,184,0,0.15);">
+          <div class="info-card-header" style="color:var(--accent-gold)">Mobile Build Power — Twitchers &amp; Butlers</div>
+          <ul class="bullet-list gold">
+            <li><strong>Twitchers sind OP</strong> — teurer als Con Turrets aber bewegen sich und finden immer Arbeit</li>
+            <li>Wenn Afus gebaut wird: Con Turrets am Lab sind idle. Twitchers können beides — Afus bauen UND Lab unterstützen je nach Bedarf</li>
+            <li>Bei Feind-Angriff: Alle Twitchers selektieren → Verteidigung bauen. Mit Con Turrets unmöglich.</li>
+            <li><strong>Twitcher mit Roam patroullieren:</strong> Wenn Bauplan nicht platziert werden kann bewegen sie sich weg und befreien den Platz — wenn Constructor idle ist unterstützen sie das Lab automatisch</li>
+            <li><strong>Twitchers können Fiends/Grunts bauen</strong> schneller als ein Lab mit Build Split</li>
+            <li><strong>Twitchers können Construction Ships bauen</strong> — auf Maps wie Isthmus mehr nutzen!</li>
+          </ul>
+        </div>
+        <div class="info-card" style="border-color:rgba(255,184,0,0.15);">
+          <div class="info-card-header" style="color:var(--accent-gold)">Butlers an der Frontline</div>
+          <ul class="bullet-list gold">
+            <li>Hauptzweck: Wind und T1 Converter bauen — aber nicht unterschätzen!</li>
+            <li><strong>Radar und Jammer Bots</strong> an der Frontlinie bauen — extrem schnell</li>
+            <li>Radar Bots die sterben werden normalerweise zu langsam vom T2-Lab ersetzt. 3 Butlers an der Front lösen dieses Problem</li>
+            <li>Unterstützt starke Welder-Sniper-Pushes und jammed die gesamte Team-Frontline</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="content-grid" style="margin-bottom:20px;">
+      <div style="display:flex;flex-direction:column;gap:16px;">
+        <div class="info-card" style="border-color:rgba(255,184,0,0.15);">
+          <div class="info-card-header" style="color:var(--accent-gold)">Constructor Priority</div>
+          <ul class="bullet-list gold">
+            <li>Bei versehentlich zu langer Queue mit Afus + Units + Defense: Selectiere alle Cons, <strong>Low Priority</strong> → dann Con Turrets am Afus auf <strong>High Priority</strong></li>
+            <li>Wenn Feind angreift: Lab + Con Turrets am Lab auf High setzen für schnelle Unit-Produktion</li>
+            <li>Alles auf Low by Default (außer Commander) kann sinnvoll sein um Perimeter Cameras, Minen etc. dauerhaft unter Strom zu halten</li>
+          </ul>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:16px;">
+        <div class="info-card" style="border-color:rgba(255,184,0,0.15);">
+          <div class="info-card-header" style="color:var(--accent-gold)">Artillerie — Unterschätzte Taktiken</div>
+          <ul class="bullet-list gold">
+            <li><strong>Hinter Wänden oder Hügel mit "High Trajectory":</strong> Größerer AOE tötet Konstrukteure und reparierendes Personal</li>
+            <li><strong>Temporäre Artillerie als Metal-Speicher:</strong> Bauen, Schaden machen, dann vor T2-Transition reclaimen. Du verlierst die Energie-Kosten (~190M Äquivalent) aber wenn sie nur 2 Rocket Bots tötet hat sie sich bereits rentiert</li>
+          </ul>
+        </div>
+        <div class="info-card" style="border-color:rgba(255,184,0,0.15);">
+          <div class="info-card-header" style="color:var(--accent-gold)">Advanced Exploiter</div>
+          <ul class="bullet-list gold">
+            <li>In 1v1 genutzt aber in Team-Games kaum — sollte öfter eingesetzt werden</li>
+            <li>Wie eine Sabot Battery auf einem Mammoth — aber stationär (also kaum Unterschied) und zahlt sich selbst zurück</li>
+            <li>Umstrittener Mex-Spot: Adv. Exploiter + Con Turret + Jammer kann ihn halten und zahlt sich mit Zeit zurück</li>
+            <li>T1 Wände können einen T2 Exploiter schützen</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="quote-block">
+      <p class="quote-text">Spieler machen Dinge auf eine bestimmte Weise weil es intuitiv Sinn macht, dann entstehen Guides, andere lernen von diesen Guides — und jetzt können wir Dinge nicht einmal leicht anders machen ohne geflamed oder gekickt zu werden, auch wenn die andere Weise objektiv besser ist. Das stört mich, und das ist der eigentliche Grund für diesen Guide.</p>
+    </div>
+  </section>
+
+  <!-- ───────────── TARGETING / MECHANICS ───────────── -->
+  <section id="targeting" class="article-section theme-orange reveal">
+    <div class="section-header">
+      <div class="section-icon">🎯</div>
+      <div class="section-meta">
+        <div class="section-tag">Spielmechanik // Commands</div>
+        <div class="section-title">Targeting, Repeat &amp; Walls</div>
+      </div>
+      <div class="section-glow-line"></div>
+    </div>
+
+    <div class="content-grid" style="margin-bottom:20px;">
+      <div style="display:flex;flex-direction:column;gap:16px;">
+        <div class="info-card" style="border-color:rgba(255,107,26,0.15);">
+          <div class="info-card-header" style="color:var(--accent-orange)">Targeting Priority</div>
+          <p style="font-size:14px;color:var(--text-secondary);line-height:1.7;margin-bottom:14px;">Targeting-Kreis (Standard: S oder Y) lässt Einheiten Ziele der Reihe nach beschießen — konzentriertes Feuer tötet schneller, weniger Feinde können zurückschießen.</p>
+          <ul class="bullet-list orange">
+            <li><strong>Immer mit Clear-Target kombinieren!</strong> Ohne diesen Befehl bleibt das Targeting aktiv und Einheiten ignorieren gefährlichere Bedrohungen (Minen, Skuttles, Spy Bots)</li>
+            <li><strong>Stop-Taste</strong> löscht Targets ebenfalls</li>
+            <li>Targeting das kurz danach nicht gecleared wird, kann den Kampf fast genauso viel schwächer machen wie es ihn stärker gemacht hat</li>
+          </ul>
+        </div>
+        <div class="info-card" style="border-color:rgba(255,107,26,0.15);">
+          <div class="info-card-header" style="color:var(--accent-orange)">Command Repeat — Kreative Nutzung</div>
+          <ul class="bullet-list orange">
+            <li><strong>Grunts vor Artillerie auf Repeat:</strong> Artillerie verschwendet Schüsse ohne viel Schaden anzurichten</li>
+            <li><strong>Repair + Move auf Repeat:</strong> Einheiten reparieren und laufen automatisch in Sicherheit wenn nichts zu reparieren ist</li>
+            <li><strong>Decoy Commander auf Repeat Mine:</strong> Mine explodiert sofort wenn platziert, nächste wird sofort gesetzt — zwei Minen nebeneinander für weniger Verzögerung</li>
+            <li><strong>Solar Panel auf Repeat</strong> gegen Janus-Missiles: Commander beginnt Solar zu bauen = stoppt den Missile (mit Verzögerung durch Devs geändert, aber noch effektiv)</li>
+          </ul>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:16px;">
+        <div class="info-card" style="border-color:rgba(255,107,26,0.15);">
+          <div class="info-card-header" style="color:var(--accent-orange)">Walls — Massiv unterschätzt</div>
+          <ul class="bullet-list orange">
+            <li><strong>T1 Walls + Rocket Bots:</strong> In einem 8v8-Gefecht verliert die Gruppe hinter Walls nur 2–3 Einheiten statt viele mehr</li>
+            <li><strong>Energy Storage + Walls als Raid-Falle:</strong> Storage nahe Frontline, mit Walls umgeben — Raid-Units können es nicht töten, aber versuchen es trotzdem. Self-Detonate = 50 Grunts tot</li>
+            <li><strong>Fahrzeug-Formationen stören:</strong> Walls unterbrechen Pathing noch bevor Einheiten ankommen — du kämpfst gegen mehrere kleine Gruppen statt eine große</li>
+            <li><strong>Dragon's Maw / T2 Exploiter schützen:</strong> Walls um kleine Gebäude = effektiver Schutz gegen Direktfeuer</li>
+            <li><strong>Pulsar mit T2 Walls:</strong> ~10% des Preises, ~doppelte effektive HP — riesiger Fehler, dies nicht zu tun</li>
+            <li><strong>Walls können eine Lücke haben</strong> — blockieren Einheiten trotzdem</li>
+          </ul>
+        </div>
+        <div class="info-card" style="border-color:rgba(255,107,26,0.15);">
+          <div class="info-card-header" style="color:var(--accent-orange)">Minen richtig platzieren</div>
+          <p style="font-size:14px;color:var(--text-secondary);line-height:1.7;margin-bottom:12px;">Gitter oder lange Linien sind schlecht — ein Spieler kann nach dem ersten Mine-Kontakt blind in einer Linie feuern und alle zerstören.</p>
+          <ul class="bullet-list orange">
+            <li><strong>Kurze Linien in zufälligen Richtungen</strong> (ohne Alt, mit Shift) — ohne Ausrichtungsmuster</li>
+            <li><strong>Max 4 Minen pro Gruppe,</strong> nächste Gruppe 2–10 Squares entfernt</li>
+            <li>Wenn eine Einheit draufläuft, detonieren alle in der Gruppe — tötet sogar Marauders (mittlere Minen)</li>
+            <li>Juno zerstört nur ein paar dieser Gruppen statt alle</li>
+            <li>Einfacher mit eigenen Einheiten/Gebäuden zu vermeiden als Gitter-Layout</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────── EXPLOSIONS & PINPOINTERS ───────────── -->
+  <section id="explosions" class="article-section theme-gold reveal">
+    <div class="section-header">
+      <div class="section-icon">💥</div>
+      <div class="section-meta">
+        <div class="section-tag">Spielmechanik // Explosionen & Intel</div>
+        <div class="section-title">Explosionen, Pinpointers &amp; Verstecktes Wissen</div>
+      </div>
+      <div class="section-glow-line"></div>
+    </div>
+
+    <div class="content-grid" style="margin-bottom:20px;">
+      <div style="display:flex;flex-direction:column;gap:16px;">
+        <div class="info-card" style="border-color:rgba(255,184,0,0.15);">
+          <div class="info-card-header" style="color:var(--accent-gold)">Explosions-Radien (Space + X)</div>
+          <p style="font-size:14px;color:var(--text-secondary);line-height:1.7;margin-bottom:12px;">Viele Gebäude und Einheiten haben überraschend große Explosionsradien. Prüfbar mit <span class="tag gold">Space + X</span> (auch vor dem Platzieren). Shift in der Info-Leiste zeigt den Schaden.</p>
+          <ul class="bullet-list gold">
+            <li><strong>LLT, Energy Storage, Advanced Solar, Energy Converter, Minen, Skuttles, Fiends</strong> — alle haben riesige Explosionsradien bei Self-Destruct</li>
+            <li><strong>Construction Turret:</strong> Kleinerer Self-D-Radius als normale Explosion → kann bei Angriff self-destructed werden um Kettenexplosion zu vermeiden</li>
+            <li><strong>Advanced Energy Converter:</strong> Normaler Explosionsradius ~2 Bau-Squares (3, aber signifikanter Schaden nur in 2) → Die meisten bauen sie falsch!</li>
+          </ul>
+        </div>
+        <div class="info-card" style="border-color:rgba(255,184,0,0.15);">
+          <div class="info-card-header" style="color:var(--accent-gold)">Korrektes Advanced Converter Layout</div>
+          <div class="steps">
+            <div class="step">
+              <div class="step-num gold">❌</div>
+              <div class="step-content"><strong>Übliches Layout:</strong> Afuses → 4 Reihen Con Turrets → 3 Reihen Advanced Energy Converter</div>
+            </div>
+            <div class="step">
+              <div class="step-num gold">✓</div>
+              <div class="step-content"><strong>Richtiges Layout:</strong> Afuses → 3 Reihen Con Turrets → 2 leere Squares → 3 Reihen Converter</div>
+            </div>
+          </div>
+          <div class="tip-box gold" style="border:none;padding:8px 0 0;">
+            <div class="tip-label">Ergebnis</div>
+            Bei einem Angriff verlierst du nur die Converter, nicht die Con Turrets. 3 Con-Reihen sind ~324 M/s Build Power für Afuses — ausreichend. Für mehr: Con Turrets auf der anderen Seite oder Twitchers.
+          </div>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:16px;">
+        <div class="info-card" style="border-color:rgba(255,184,0,0.15);">
+          <div class="info-card-header" style="color:var(--accent-gold)">Cortex Afus vs Armada Nuke</div>
+          <div class="stat-row"><span class="stat-row-label">Cortex Afus HP</span><span class="stat-row-val val-green">9.400</span></div>
+          <div class="stat-row"><span class="stat-row-label">Armada Afus HP</span><span class="stat-row-val val-orange">7.900</span></div>
+          <div class="stat-row"><span class="stat-row-label">Armada Nuke Direkttreffer</span><span class="stat-row-val val-red">9.500 Schaden</span></div>
+          <div class="stat-row"><span class="stat-row-label">Cortex Afus überlebt?</span><span class="stat-row-val val-cyan">Ja, wenn nicht direkt Treffer</span></div>
+          <p style="font-size:13px;color:var(--text-secondary);margin-top:10px;line-height:1.6;">Ein Armada-Nuke braucht bei Cortex Afuses einen <strong>direkten Treffer</strong> — ein halbes Square daneben reicht nicht. Und: Zwischen Afus-Gruppen mindestens <strong>9 Bau-Squares</strong> Abstand lassen (nicht 8), damit sie die Explosion der Nachbargruppe überleben.</p>
+        </div>
+        <div class="info-card" style="border-color:rgba(255,184,0,0.15);">
+          <div class="info-card-header" style="color:var(--accent-gold)">Pinpointers — warum sie so wichtig sind</div>
+          <p style="font-size:14px;color:var(--text-secondary);line-height:1.7;margin-bottom:12px;">Pinpointers können mehrere hocheffektive Strategien stoppen und erhöhen den effektiven Schaden des gesamten Teams — auch wenn man den Einfluss nicht direkt sieht.</p>
+          <ul class="bullet-list gold">
+            <li><strong>Ohne Pinpointers:</strong> Die meisten Schüsse verfehlen getarnte Einheiten (nur Radarblip)</li>
+            <li><strong>2 Pinpointers</strong> reichen für die meisten Einheiten</li>
+            <li><strong>3 Pinpointers</strong> für kleine Einheiten wie Ticks nötig</li>
+            <li>Kontern: Skuttles, Decoy Commander, Spy Bots, Commandos</li>
+          </ul>
+          <div class="tip-box gold" style="border:none;padding:8px 0 0;">
+            <div class="tip-label">Selbst testen</div>
+            Nutze einen getarnten Decoy Commander zum Kapern. Du wirst sehen wie die meisten Schüsse ohne Pinpointers danebengehen — und das ist kein kleines Ziel.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────── ECONOMY ───────────── -->
+  <section id="economy" class="article-section theme-blue reveal">
+    <div class="section-header">
+      <div class="section-icon">💰</div>
+      <div class="section-meta">
+        <div class="section-tag">Economy // Meta &amp; Build Orders</div>
+        <div class="section-title">Economy — Warum die aktuelle Meta suboptimal ist</div>
+      </div>
+      <div class="section-glow-line"></div>
+    </div>
+
+    <div class="full-card" style="border-color:rgba(26,140,255,0.15);">
+      <p>Die aktuelle Meta auf Maps wie Isthmus: Jeder baut kontinuierlich Energie mit 1–5 Konstrukteuren und vielen Konvertern für mehr Metal-Einkommen. Der Eco-Spieler macht noch mehr davon, dann opfert der Tech-Spieler seinen Commander, und andere Spieler zahlen 500 Metal für einen T2 Con.</p>
+      <p><strong>Das ist objektiv schlecht.</strong> Eine mutige Aussage — aber nach den folgenden Abschnitten sollte klar sein warum. Build Orders blindlings zu folgen ist ein Teil des Problems: Sie messen Effektivität nur bis zum ersten T2 Con oder Afus, ignorieren Stabilität, Sicherheit und langfristige Gewinne.</p>
+    </div>
+
+    <div class="content-grid" style="margin-bottom:20px;">
+      <div style="display:flex;flex-direction:column;gap:16px;">
+        <div class="info-card" style="border-color:rgba(26,140,255,0.15);">
+          <div class="info-card-header" style="color:var(--accent-blue)">Was ein T2 Con wirklich kostet</div>
+          <div class="stat-row"><span class="stat-row-label">5 Mexes</span><span class="stat-row-val val-orange">250M + 2500E</span></div>
+          <div class="stat-row"><span class="stat-row-label">T1 Bot Lab (reclaimed)</span><span class="stat-row-val val-orange">0M + 1200E</span></div>
+          <div class="stat-row"><span class="stat-row-label">T1 Constructor</span><span class="stat-row-val val-orange">110M + 1600E</span></div>
+          <div class="stat-row"><span class="stat-row-label">T2 Bot Lab</span><span class="stat-row-val val-orange">2900M + 15000E</span></div>
+          <div class="stat-row"><span class="stat-row-label">T2 Constructor</span><span class="stat-row-val val-orange">430M + 6900E</span></div>
+          <div class="stat-row"><span class="stat-row-label">Gesamt</span><span class="stat-row-val val-red">3690M + 27200E</span></div>
+          <div class="stat-row"><span class="stat-row-label">Theoretisch frühestes Timing</span><span class="stat-row-val val-cyan">~4 min 44 sek</span></div>
+          <div class="stat-row"><span class="stat-row-label">Benötigte E/s im Schnitt</span><span class="stat-row-val val-cyan">~95.7 E/s</span></div>
+          <p style="font-size:13px;color:var(--text-secondary);margin-top:10px;line-height:1.6;">Mit 4 Spielern die je 1 Solar-Collector beisteuern könnten Eco-Spieler den T2 Con bei <strong>4:44 ohne Commander-Opfer</strong> haben. Die übliche Methode erreicht selten besser als 5:30.</p>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:16px;">
+        <div class="info-card" style="border-color:rgba(26,140,255,0.15);">
+          <div class="info-card-header" style="color:var(--accent-blue)">Converter Economy — Die harte Wahrheit</div>
+          <p style="font-size:14px;color:var(--text-secondary);line-height:1.7;margin-bottom:12px;">Ein Energy Converter braucht lange um sich selbst zu amortisieren — und kann nichts alleine, er braucht Energie-Infrastruktur.</p>
+          <div class="stat-row"><span class="stat-row-label">Amortisierung (Wind 10)</span><span class="stat-row-val val-red">~295 Sekunden</span></div>
+          <div class="stat-row"><span class="stat-row-label">Amortisierung (Wind 14)</span><span class="stat-row-val val-orange">~216 Sekunden</span></div>
+          <div class="stat-row"><span class="stat-row-label">Effektiver Mehrwert vor T2</span><span class="stat-row-val val-red">Oft keiner</span></div>
+          <div class="stat-row"><span class="stat-row-label">10 Converter Gesamtinvestition</span><span class="stat-row-val val-red">~3500M + ~50.000E</span></div>
+          <div class="tip-box blue" style="border:none;padding:8px 0 0;">
+            <div class="tip-label">Der Deal den du ablehnst</div>
+            "Ich zahle dir 350M und 5.000E, dafür bekommst du in 11 Minuten einen Hound und dann alle 6 Minuten einen weiteren." — Das ist buchstäblich ein einzelner Energy Converter. Würdest du diesen Deal annehmen?
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="content-grid" style="margin-bottom:20px;">
+      <div style="display:flex;flex-direction:column;gap:16px;">
+        <div class="info-card" style="border-color:rgba(26,140,255,0.15);">
+          <div class="info-card-header" style="color:var(--accent-blue)">Solar Collectors — Das OP-Gebäude das alle hassen</div>
+          <p style="font-size:14px;color:var(--text-secondary);line-height:1.7;margin-bottom:12px;">Solar Collectors sind besser bei Energy-Stalling als Wind Turbines — und als temporärer Metal-Speicher mit Reclaim extrem effizient.</p>
+          <div class="stat-row"><span class="stat-row-label">Wind Turbine Amortisierung (Wind 10)</span><span class="stat-row-val val-orange">17.5 Sek. (Praxis: 37.5s)</span></div>
+          <div class="stat-row"><span class="stat-row-label">4 Wind Turbines nach 20s</span><span class="stat-row-val val-red">−400E (macht Stalling schlimmer!)</span></div>
+          <div class="stat-row"><span class="stat-row-label">Solar bei 20s</span><span class="stat-row-val val-green">+40E/s bereits produktiv</span></div>
+          <div class="stat-row"><span class="stat-row-label">Solar reclaimen nach 4 min</span><span class="stat-row-val val-green">221M + gratis Converter</span></div>
+          <p style="font-size:13px;color:var(--text-secondary);margin-top:10px;line-height:1.6;"><strong>Solar = temporärer Metal-Speicher</strong> der Build Power in Energie oder Build Power + Zeit in Metal umwandeln kann. Wind Turbines machen E-Stalling schlimmer. Solar nie.</p>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:16px;">
+        <div class="info-card" style="border-color:rgba(26,140,255,0.15);">
+          <div class="info-card-header" style="color:var(--accent-blue)">Energy Storage — Stark unterschätzt</div>
+          <ul class="bullet-list blue">
+            <li><strong>Team-Perspektive:</strong> Wenn alle überlaufen statt zu speichern, spart das Team tausende Metal an Energie-Infrastruktur</li>
+            <li><strong>Für T2 Con:</strong> Storage kann die gesamte benötigte Energie halten → alle Energie-Gebäude kurz vor T2 Lab-Fertigstellung reclaimen → verzögert T2 Con nur um 11 Sekunden</li>
+            <li><strong>Konverter kompensieren:</strong> Statt 300E/s Einkommen für T2-Stalling anzustreben: 100E/s + Storage reicht!</li>
+            <li>Konverter nullifizieren das Einkommen von einem Dutzend Wind Turbines — Storage verhindert, dass man diese überhaupt braucht</li>
+          </ul>
+        </div>
+        <div class="info-card" style="border-color:rgba(26,140,255,0.15);">
+          <div class="info-card-header" style="color:var(--accent-blue)">Commander-Opfer — Die echte Rechnung</div>
+          <div class="stat-row"><span class="stat-row-label">Commander Wrack-Wert</span><span class="stat-row-val val-orange">1.250M</span></div>
+          <div class="stat-row"><span class="stat-row-label">14 Wind Turbines für 2M/s Ersatz</span><span class="stat-row-val val-red">−520M</span></div>
+          <div class="stat-row"><span class="stat-row-label">Con Turret + Constructor Ersatz BP</span><span class="stat-row-val val-red">−330M</span></div>
+          <div class="stat-row"><span class="stat-row-label">111M für +25E/s Ersatz</span><span class="stat-row-val val-red">−111M</span></div>
+          <div class="stat-row"><span class="stat-row-label">Realer Gewinn</span><span class="stat-row-val val-cyan">~289M (+ E-Kosten!)</span></div>
+          <div class="stat-row"><span class="stat-row-label">Mit 6 Extra-Wind Turbines für E</span><span class="stat-row-val val-orange">Nur ~67M Gewinn</span></div>
+          <div class="tip-box red" style="border:none;padding:8px 0 0;">
+            <div class="tip-label">Alternative: Reclaimen statt Opfern</div>
+            Wind Turbines (631M) + Constructor + Con Turret (330M) reclaimen = 961M zurück. Weniger als 1250M Commander-Wrack, aber du behältst den Commander!
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="content-grid" style="margin-bottom:20px;">
+      <div style="display:flex;flex-direction:column;gap:16px;">
+        <div class="info-card" style="border-color:rgba(26,140,255,0.15);">
+          <div class="info-card-header" style="color:var(--accent-blue)">Spawn-Position auf Glitters (Eco Spot)</div>
+          <p style="font-size:13px;color:var(--text-secondary);line-height:1.7;margin-bottom:12px;">3 Mexes nah, 3 Mexes entfernt. Die meisten spawnen mittig zwischen den 3 nahen Mexes. Ist das optimal?</p>
+          <table class="compare-table">
+            <tr><th>#</th><th>Strategie</th><th>Metal bei 3 Min</th><th>Lab fertig</th></tr>
+            <tr><td style="color:var(--accent-orange)">1</td><td>2 nah, solar, 1 nah, solar, lab (Standard)</td><td style="color:var(--text-secondary)">1.440M</td><td style="color:var(--text-secondary)">1:06</td></tr>
+            <tr><td style="color:var(--accent-green)">2</td><td>1 fern, 2 nah, 1 nah, 2 fern, solar, lab</td><td style="color:var(--accent-green)">1.790M (+350M!)</td><td style="color:var(--accent-orange)">2:06</td></tr>
+            <tr><td style="color:var(--accent-cyan)">3</td><td>2 nah, 1 nah, 1 fern, solar, lab, 2 fern</td><td style="color:var(--accent-cyan)">1.680M</td><td style="color:var(--accent-cyan)">1:24</td></tr>
+            <tr><td style="color:var(--accent-cyan)">4</td><td>2 nah, 1 nah, solar, lab, 3 fern mit Com</td><td style="color:var(--accent-cyan)">1.620M</td><td style="color:var(--text-secondary)">1:06</td></tr>
+            <tr><td style="color:var(--accent-cyan)">5</td><td>2 nah, 1 nah, solar, lab, solar, 1 Con + 2 fern</td><td style="color:var(--accent-cyan)">1.580M</td><td style="color:var(--text-secondary)">1:06</td></tr>
+          </table>
+          <div class="tip-box blue" style="border:none;padding:8px 0 0;">
+            <div class="tip-label">Ergebnis</div>
+            Option 1 ist die üblichste. Option 2 ergibt 350M mehr und keinen Commander-Opfer nötig — aber man wird dafür gevotekickt. Option 3 ist besser als Option 1 gegen Leaks UND hat mehr Metal.
+          </div>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:16px;">
+        <div class="info-card" style="border-color:rgba(26,140,255,0.15);">
+          <div class="info-card-header" style="color:var(--accent-blue)">Geo Spot — Schlechteste Tech-Position</div>
+          <ul class="bullet-list blue">
+            <li>Geo-Spot wird als Tech-Spot betrachtet — schnelle T2 Cons für Frontline-Spieler</li>
+            <li><strong>Aber:</strong> Geo + Converter für T2 Con ist wegen langsamer Converter-Amortisierung suboptimal</li>
+            <li><strong>Besser:</strong> Nur auf T2 Con fokussieren (Geo ignorieren) oder Geo bauen und Energie ans Eco-Team teilen — beide Optionen liefern T2 Con mindestens 1 Minute früher</li>
+            <li><strong>Fazit:</strong> Geo-Spots sollten Support-Positionen sein (Energie teilen), keine Tech-Positionen</li>
+          </ul>
+        </div>
+        <div class="info-card" style="border-color:rgba(26,140,255,0.15);">
+          <div class="info-card-header" style="color:var(--accent-blue)">Fusion vs Afus</div>
+          <div class="stat-row"><span class="stat-row-label">Fusion früher fertig?</span><span class="stat-row-val val-green">Dann oft besser</span></div>
+          <div class="stat-row"><span class="stat-row-label">Break-even Zeitvorsprung</span><span class="stat-row-val val-cyan">~58 Sekunden</span></div>
+          <div class="stat-row"><span class="stat-row-label">Break-even Build Power</span><span class="stat-row-val val-cyan">4.400 BP</span></div>
+          <div class="stat-row"><span class="stat-row-label">Afus effizienter wenn</span><span class="stat-row-val val-orange">&gt;4.400 BP verfügbar</span></div>
+          <div class="stat-row"><span class="stat-row-label">Afus Risiko</span><span class="stat-row-val val-red">Kann explodieren</span></div>
+          <p style="font-size:13px;color:var(--text-secondary);margin-top:10px;line-height:1.6;">Fusion zuerst bauen (nah an der Basis), dann Twitchers für Afus weiter weg — ist oft die bessere Wahl, auch im Late Game.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="content-grid" style="margin-bottom:20px;">
+      <div class="info-card" style="border-color:rgba(26,140,255,0.15);">
+        <div class="info-card-header" style="color:var(--accent-blue)">ETA + M/E Progress Timer — Das wichtigste Info-Fenster</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;">
+          <div>
+            <p style="font-size:14px;color:var(--text-secondary);line-height:1.7;margin-bottom:12px;">Im Unit/Building-Info-Fenster gibt es nach den Ressourcen-Werten eine <strong>weiße Zahl</strong> — ein Timer, der anzeigt wie lange es noch dauert bis das Gebäude/die Einheit fertig ist, basierend auf aktuellem Einkommen und Ressourcen im Lager.</p>
+            <ul class="bullet-list blue">
+              <li><strong>ETA:</strong> Gesamtbauzeit</li>
+              <li><strong>Gelbe Zahl:</strong> Noch benötigte Ressourcen</li>
+              <li><strong>Weiße Zahl:</strong> Timer bis Ressource aufgebraucht / ausreichend</li>
+            </ul>
+          </div>
+          <div>
+            <div class="tip-box blue">
+              <div class="tip-label">Beispiel</div>
+              Afus ETA: 1:50. Metal-Timer: 0:20. Energie-Timer: 2:20 → Du wirst nach 1:50 für 30 Sekunden auf Energie stallen — aber du hast genug Metal um jetzt Solar Panels zu bauen! Ein Blick spart 30 Sekunden = tausende Metal in Afus-Produktion.
+            </div>
+            <div class="tip-box cyan" style="margin-top:12px;">
+              <div class="tip-label">Ziel</div>
+              Die beiden Timer und die ETA auf dem kleinst möglichen Wert angleichen. Shift im Info-Fenster zeigt Self-Destruct-Werte.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="quote-block">
+      <p class="quote-text">Wenn du 10 arbeitende Energy Converter hast, hat dein Team ~3.500M und ~50.000E in Infrastruktur investiert, die sich erst 6+ Minuten später amortisiert. Dieses Geld könnte eine spielentscheidende Armee kaufen. Das sind nur 10 Converter — manche Spieler bauen so viele alleine.</p>
+    </div>
+  </section>
+
+  <!-- ───────────── BUILD POWER & MISC ───────────── -->
+  <section id="buildpower" class="article-section theme-purple reveal">
+    <div class="section-header">
+      <div class="section-icon">🔧</div>
+      <div class="section-meta">
+        <div class="section-tag">Economy // Build Power &amp; Sonstiges</div>
+        <div class="section-title">Build Power, Artillery &amp; Fighter-Taktik</div>
+      </div>
+      <div class="section-glow-line"></div>
+    </div>
+
+    <div class="content-grid" style="margin-bottom:20px;">
+      <div style="display:flex;flex-direction:column;gap:16px;">
+        <div class="info-card" style="border-color:rgba(148,90,255,0.15);">
+          <div class="info-card-header" style="color:var(--accent-purple)">Twitchers — Massiv unterschätzt</div>
+          <p style="font-size:14px;color:var(--text-secondary);line-height:1.7;margin-bottom:12px;">Twitchers sind teurer als dieselbe Build Power in Con Turrets — aber sie können sich <em>bewegen</em>. Deshalb finden sie immer Arbeit, Con Turrets nicht.</p>
+          <ul class="bullet-list purple">
+            <li><strong>Dual-Purpose:</strong> Bauen Afus UND helfen dem Lab Units bauen — Con Turrets können das nicht gleichzeitig</li>
+            <li><strong>Auf Roam + Patrol</strong> in Reichweite des Baus: Finden Arbeit selbst, weichen aus wenn Constructor Platz braucht</li>
+            <li><strong>Bei Bedrohung:</strong> Alle Twitchers selektieren → Defenses bauen oder Lab helfen — mit Con Turrets unmöglich</li>
+            <li><strong>50 Twitchers</strong> überall auf der Map = effektiv günstiger als äquivalente Con Turrets</li>
+            <li><strong>Können Construction Ships bauen</strong> — auf Maps wie Isthmus mehr nutzen!</li>
+            <li><strong>Können Fiends/Grunts bauen</strong> schneller als ein Lab mit Build Split</li>
+          </ul>
+        </div>
+        <div class="info-card" style="border-color:rgba(148,90,255,0.15);">
+          <div class="info-card-header" style="color:var(--accent-purple)">Butlers an der Frontline</div>
+          <ul class="bullet-list purple">
+            <li>Hauptzweck: Wind und T1 Converter — aber nicht nur das</li>
+            <li><strong>Radar und Jammer Bots an der Frontline bauen</strong> — extrem schnell</li>
+            <li>T2 Lab Radar Bots brauchen lange um nachzuliefern wenn sie sterben (wegen Laufdistanz)</li>
+            <li>3 Butlers nahe der Front = kontinuierliche Radar/Jammer-Versorgung</li>
+            <li>Unterstützt starke Welder-Sniper-Pushes</li>
+            <li>Kann das gesamte Frontline-Jam des Teams aufrechterhalten</li>
+          </ul>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:16px;">
+        <div class="info-card" style="border-color:rgba(148,90,255,0.15);">
+          <div class="info-card-header" style="color:var(--accent-purple)">Artillery — Tipps</div>
+          <ul class="bullet-list purple">
+            <li><strong>High Trajectory hinter Walls oder Hügeln:</strong> Maximale AOE um Konstrukteure und Reparatur-Units hinter feindlichen Linien zu treffen</li>
+            <li><strong>Temporäre Artillery als Metal-Speicher:</strong> Baue sie und reclaime vor dem T2-Übergang — du verlierst die Energie (äquivalent zu ~190M), aber tötest du nur 2 Rocket Bots damit, hat sie sich schon gelohnt. Oft kannst du viel mehr Schaden anrichten</li>
+          </ul>
+        </div>
+        <div class="info-card" style="border-color:rgba(148,90,255,0.15);">
+          <div class="info-card-header" style="color:var(--accent-purple)">T2 Converter vs T1 Converter</div>
+          <div class="stat-row"><span class="stat-row-label">T1 Break-even Energie</span><span class="stat-row-val val-cyan">~200.000E</span></div>
+          <div class="stat-row"><span class="stat-row-label">T2 effizienter nach</span><span class="stat-row-val val-cyan">333 Sekunden Konvertierung</span></div>
+          <div class="stat-row"><span class="stat-row-label">Bei schnellem Fusion-Ausbau</span><span class="stat-row-val val-green">T1 besser (Gelegenheitskosten)</span></div>
+          <div class="stat-row"><span class="stat-row-label">Bei limitierter Build Power</span><span class="stat-row-val val-orange">T2 besser</span></div>
+          <p style="font-size:13px;color:var(--text-secondary);margin-top:10px;">Was letztlich entscheidet: deine verfügbare Build Power. Schwer exakt zu berechnen — Erfahrung ist hier der beste Ratgeber.</p>
+        </div>
+        <div class="info-card" style="border-color:rgba(148,90,255,0.15);">
+          <div class="info-card-header" style="color:var(--accent-purple)">Fighters — wann ignorieren?</div>
+          <ul class="bullet-list purple">
+            <li><strong>Kein Patrol-Route</strong> für Fighter-Walls — stattdessen Roam mit definierter Position</li>
+            <li>Patrol-Routen: Clumpen zu sehr, AOE AA tötet sie effizient, Boden-AA kommt unter die Route</li>
+            <li><strong>Feindliche Fighter sehen?</strong> Nicht sofort angreifen — ausweichen und Scouts in verschiedene Richtungen schicken um Bomber zu finden</li>
+            <li>Fighter können alleine keinen Schaden anrichten (nur gegen deine eigenen Fighter)</li>
+            <li><strong>Ein Bomber als Köder:</strong> Vorne ein Bomber mit Fighter-Guard, dahinter die anderen Bomber — AA und Feind-Fighter fokussieren den Köder-Bomber, deine Fighter kämpfen effektiver</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="content-grid" style="margin-bottom:20px;">
+      <div class="tip-box" style="border-color:var(--accent-purple);background:rgba(148,90,255,0.05);color:rgba(210,180,255,0.85);">
+        <div class="tip-label">Constructor Priority</div>
+        Priority ist wichtiger als viele denken. Wenn du versehentlich zu viel auf einmal in der Warteschlange hast (Afus + Units + Defenses): Wähle alle Constructors aus, setze sie auf Low Priority — Con Turrets nahe Afus auf High Priority. Bei annahender Armee: Lab und seine Con Turrets auf High. Mit allem standardmäßig auf Low zu spielen kann sinnvoll sein um Perimeter-Cameras und Minen priorisiert zu halten.
+      </div>
+      <div class="tip-box" style="border-color:var(--accent-purple);background:rgba(148,90,255,0.05);color:rgba(210,180,255,0.85);">
+        <div class="tip-label">Exploiters in Team Games</div>
+        Advanced Exploiter mit Con Turret + Jammer auf einem umkämpften Metal Spot — bezahlt sich selbst und ist gleichzeitig sehr effiziente Verteidigung. T1 Walls schützen T2 Exploiter zusätzlich. In 1v1 üblich, in Team-Spielen fast nie genutzt.
+      </div>
+    </div>
+
+    <div class="quote-block" style="border-color:rgba(148,90,255,0.25);background:rgba(148,90,255,0.03);">
+      <p class="quote-text" style="color:rgba(200,170,255,0.8);">Die Community hat zu viel Angst zu experimentieren. Spieler haben Dinge ursprünglich auf bestimmte Weise gemacht weil es intuitiv Sinn ergab, dann wurden Guides gemacht, dann lernten andere von diesen Guides — und jetzt kann man kaum etwas anders machen ohne geflamed oder gekickt zu werden, selbst wenn der andere Weg objektiv besser ist.</p>
+    </div>
+  </section>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <div class="footer-brand">★ Beyond All Reason RTS</div>
+    <div style="font-family:'Share Tech Mono',monospace;font-size:11px;color:var(--text-dim);margin-top:6px;letter-spacing:0.1em;">Community Guide // Strategies & Tips</div>
+  </div>
+  <div class="footer-note">
+    <div>Free to Play // Open Source</div>
+    <div style="margin-top:4px;color:rgba(61,80,104,0.6);">beyondallreason.info</div>
+  </div>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 60);
+      }
+    });
+  }, { threshold: 0.07 });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // Active nav pill on scroll
+  const sections = document.querySelectorAll('section[id], div[id]');
+  const navLinks = document.querySelectorAll('.nav-pills a');
+
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 100) current = s.id;
+    });
+    navLinks.forEach(a => {
+      a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+    });
+  });
+</script>
+</body>
+</html>
